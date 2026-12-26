@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نکته‌بین</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#b4561f">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--tx:#2b2620;--mu:#7a6f62;--ac:#b4561f;--bd:#e6ddd0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1915;--card:#27231d;--tx:#f0e9de;--mu:#a69b8c;--ac:#e08a4f;--bd:#3a342b}}
+:root[data-theme="dark"]{--bg:#1c1915;--card:#27231d;--tx:#f0e9de;--mu:#a69b8c;--ac:#e08a4f;--bd:#3a342b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;line-height:1.8}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:8px 0 14px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mu);margin:8px 0 4px}
+select,input,textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:130px;resize:vertical}
+.row{display:flex;gap:8px;margin-top:10px}
+.btn{flex:1;padding:12px;border:0;border-radius:10px;font:inherit;cursor:pointer;background:var(--ac);color:#fff}
+.btn.alt{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.btn.rec{background:#c0392b}
+.btn:disabled{opacity:.5}
+.next{font-size:14px;color:var(--mu);margin-top:6px}
+.note{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.note:last-child{border:0}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;text-align:center;line-height:30px;font-size:14px}
+.note small{display:block;color:var(--mu)}
+.msg{font-size:14px;padding:8px 0;color:var(--mu)}
+.err{color:#c0392b}
+.ov{position:fixed;inset:0;z-index:50;background:#000;display:flex;align-items:center;justify-content:center}.ov img{max-width:100%;max-height:100%;object-fit:contain}.ov button{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:22px;cursor:pointer}.imgbtn{border:0;background:none;font-size:20px;cursor:pointer;padding:0 6px;vertical-align:middle}.note{cursor:pointer}.note.sel{background:rgba(180,86,31,.08)}.note .body{flex:1;white-space:pre-wrap;overflow-wrap:anywhere}.acts{display:flex;gap:8px;margin-top:8px}.acts .btn{padding:8px;font-size:14px}#pa{display:none}@media print{body>*:not(#pa){display:none!important}#pa{display:block!important;padding:16px;color:#000;background:#fff}#pa h2{font-size:22px;margin:0 0 12px}#pa .pn{padding:8px 0;border-bottom:1px solid #ccc;page-break-inside:avoid}#pa .pn b{margin-left:6px}#pa img{display:block;max-width:60%;margin-top:6px}}.hide{display:none}
+mark{background:#ffd54f;color:#000;border-radius:3px;padding:0 2px}.imgx{position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:13px;padding:0}.ov button.nv{top:50%;transform:translateY(-50%);width:44px;height:44px}.ov #ovp{left:auto;right:12px}.ov #ovn{left:12px}.ov #ovc{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);left:0;right:0;text-align:center;color:#fff}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+<main>
+<div style="display:flex;justify-content:space-between;align-items:center"><h1>📚 نکته‌بین</h1><button class="imgbtn" id="cfgBtn" title="تنظیمات اتصال" style="font-size:26px">⚙️</button></div>
+<div class="tabs">
+<button id="t1" class="on">ثبت نکته</button>
+<button id="t2">بازخوانی</button>
+<button id="t3">کتاب‌ها</button>
+</div>
+<div id="cfgCard" class="card hide">
+<b>اتصال به گوگل شیت</b>
+<div class="msg">آدرس اسکریپت (Web app URL) و کلید را از راهنمای README بگیر و اینجا بنویس. این اطلاعات فقط روی همین دستگاه ذخیره می‌شود.</div>
+<label>آدرس اسکریپت (https://script.google.com/macros/s/…/exec)</label>
+<input id="cfgUrl" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec">
+<label>کلید دسترسی</label>
+<input id="cfgKey" dir="ltr" placeholder="کلید ساخته‌شده توسط setup">
+<div class="row"><button class="btn" id="cfgSave">ذخیره و تست اتصال</button><button class="btn alt" id="cfgClose">بستن</button></div>
+<div id="cfgMsg" class="msg"></div>
+<div class="msg">نکته‌بین نسخه‌ی 1.0.0</div>
+</div>
+<div id="status" class="msg">در حال اتصال به گوگل شیت…</div>
+
+<section id="p1">
+<div class="card">
+<label>کتاب</label>
+<select id="bookSel"></select>
+<input id="newBook" class="hide" placeholder="نام کتاب جدید، مثلاً ثروتمندترین مرد بابل" style="margin-top:8px">
+<div class="next" id="nextNum"></div>
+<label>موضوع (تیتر نکته)</label>
+<input id="ttl" placeholder="مثلاً: اول از خودت پرداخت کن">
+<label>متن نکته (توضیحات)</label>
+<textarea id="txt" placeholder="با دکمه ضبط صدا بگو، یا تایپ کن"></textarea>
+<label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="impChk" style="width:auto"> ⭐ این نکته مهم است</label>
+<label>تصویر (اختیاری)</label>
+<div class="row"><label class="btn alt" for="imgIn" style="text-align:center">🖼 انتخاب از گالری</label><label class="btn alt" for="imgCam" style="text-align:center">📷 گرفتن عکس</label></div>
+<input type="file" id="imgIn" accept="image/*" multiple style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
+<input type="file" id="imgCam" accept="image/*" capture="environment" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
+<div id="imgPrev" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"></div>
+<div class="row">
+<button class="btn rec" id="mic">🎤 ضبط صدا</button>
+<button class="btn alt" id="clr">پاک کردن</button>
+</div>
+<div class="row"><button class="btn" id="save">ثبت نکته جدید</button></div>
+<div id="saveMsg" class="msg"></div>
+</div>
+</section>
+
+<section id="p3" class="hide">
+<div class="card" id="bkList"></div>
+<div id="bkMsg" class="msg"></div>
+<div class="card">
+<label>بازیابی کتاب از PDF</label>
+<div class="msg">PDFی را انتخاب کن که قبلاً با همین اپ (با گزینه‌ی «ذخیره‌ی داده‌ی بازیابی» روشن) دانلود کرده‌ای. کتاب با همه‌ی نکات و تصاویرش برمی‌گردد و می‌توانی بهش نکته اضافه کنی.</div>
+<div class="row"><label class="btn alt" for="rsIn" style="text-align:center">📂 انتخاب PDF بازیابی</label></div>
+<input type="file" id="rsIn" accept=".pdf,application/pdf" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
+<div id="rsBox" class="hide" style="margin-top:10px"></div>
+<div id="rsMsg" class="msg"></div>
+</div>
+</section>
+
+<section id="p2" class="hide">
+<div class="card">
+<label>کتاب</label>
+<select id="revSel"></select>
+<input id="srch" type="search" placeholder="🔍 جستجو در عنوان و متن نکات…" style="margin-top:10px">
+<label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="srchAll" style="width:auto"> جستجو در همه‌ی کتاب‌ها</label>
+<label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="impOnly" style="width:auto"> فقط نکات مهم ⭐</label>
+<div class="row"><button class="btn" id="speak">🔊 خواندن نکات</button><button class="btn alt" id="prt">📄 دانلود PDF</button><button class="btn alt" id="reload">به‌روزرسانی</button></div>
+<div id="pdfSet" class="hide" style="margin-top:10px;border-top:1px solid var(--bd);padding-top:10px">
+<div class="msg"><b>تنظیمات PDF</b> (اندازه‌ها به پوینت، مثل Word)</div>
+<label>اندازه‌ی نام کتاب (بالای صفحه)</label><input type="number" id="pdHead" min="12" max="60">
+<label>اندازه‌ی تیتر نکات</label><input type="number" id="pdTitle" min="8" max="40">
+<label>اندازه‌ی متن اصلی نکات</label><input type="number" id="pdBody" min="8" max="40">
+<label>اندازه‌ی تصاویر کوچک</label><select id="pdThumb"><option value="120">کوچک</option><option value="180">متوسط</option><option value="260">بزرگ</option></select>
+<label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="pdEmbed" style="width:auto;margin-top:6px"> <span>ذخیره‌ی داده‌ی بازیابی داخل فایل (برای برگرداندن کتاب با همین PDF در تب «کتاب‌ها»؛ تصاویر اصلی هم داخل فایل می‌رود و حجم بیشتر می‌شود)</span></label>
+<div class="row"><button class="btn" id="pdGo">دانلود PDF</button><button class="btn alt" id="pdNo">انصراف</button></div>
+</div>
+<div id="spMsg" class="msg"></div>
+</div>
+<div class="card">
+<label>اکسل</label>
+<div class="row"><button class="btn alt" id="xlOut">⬇ دانلود اکسل این کتاب</button></div>
+<div class="row"><label class="btn alt" for="xlIn" style="text-align:center">⬆ افزودن کتاب از اکسل</label><button class="btn alt" id="xlTpl">قالب نمونه</button></div>
+<input type="file" id="xlIn" accept=".xlsx,.xls,.csv" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
+<div id="impBox" class="hide" style="margin-top:10px"></div>
+<div id="xlMsg" class="msg"></div>
+</div>
+<div class="card" id="list"></div>
+<div class="row" style="margin-bottom:16px"><button class="btn alt" id="toTop">⬆ رفتن به بالای صفحه</button></div>
+</section>
+</main>
+<input type="file" id="imgEdit" accept="image/*" multiple style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
+<input type="file" id="imgEditCam" accept="image/*" capture="environment" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
+<div id="pa"></div>
+<div id="ov" class="ov hide"><button id="ovx" aria-label="بستن">✕</button><button id="ovp" class="nv" aria-label="قبلی">›</button><button id="ovn" class="nv" aria-label="بعدی">‹</button><span id="ovc"></span><img id="ovimg" alt=""></div>
+
+<script>
+const SID = "";
+const SRV = "Google Sheets";
+(function(){
+  const LS = k => { try{ return localStorage.getItem(k)||""; }catch(e){ return ""; } };
+  window.cfgOk = () => !!(LS("bn_url") && LS("bn_key"));
+  async function api(action, data){
+    if(!window.cfgOk()) throw {code:"not_configured", message:"اتصال تنظیم نشده است"};
+    let r;
+    try{ r = await fetch(LS("bn_url"), {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(Object.assign({key:LS("bn_key"), action}, data||{}))}); }
+    catch(e){ throw {code:"network", message:"اتصال برقرار نشد"}; }
+    let j; try{ j = await r.json(); }catch(e){ throw {code:"bad_response", message:"پاسخ نامعتبر از اسکریپت؛ آدرس و دسترسی «Anyone» را در Deploy چک کن"}; }
+    if(!j.ok) throw {code:j.code||"server_error", message:j.error||"خطای سرور"};
+    return j;
+  }
+  window.bnApi = api;
+  const mcpShim = { async callTool(server, tool, input){
+    if(tool==="get_values") return {payload:{values:(await api("get",{range:input.range})).values}};
+    if(tool==="append_values"){ await api("append",{values:input.values}); return {payload:{}}; }
+    if(tool==="update_values"){ await api("update",{range:input.range, values:input.values}); return {payload:{}}; }
+    if(tool==="batch_clear_values"){ await api("clear",{ranges:input.ranges}); return {payload:{}}; }
+    throw {code:"server_error", message:"عملیات ناشناخته: "+tool};
+  }};
+  const b2b64 = blob => new Promise((res,rej)=>{ const f=new FileReader(); f.onload=()=>res(String(f.result).split(",")[1]); f.onerror=()=>rej(new Error("خواندن تصویر ناموفق بود")); f.readAsDataURL(blob); });
+  const assetsShim = {
+    async upload(blob){ const j = await api("upload",{data:await b2b64(blob), mime:blob.type||"image/jpeg"}); return {id:j.id}; },
+    async delete(id){ await api("deleteImage",{id}); }
+  };
+  const dlShim = { async save({filename, data}){ const u=URL.createObjectURL(data), a=document.createElement("a"); a.href=u; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000); } };
+  window.claude = { use: async n => ({mcp:mcpShim, assets:assetsShim, downloads:dlShim})[n] || null };
+  const cache = {}, pend = {}, PH = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+  window.imgUrl = id => {
+    if(cache[id]) return Promise.resolve(cache[id]);
+    if(!pend[id]) pend[id] = api("image",{id}).then(j=>{ const bin=atob(j.data), a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return cache[id]=URL.createObjectURL(new Blob([a],{type:j.mime||"image/jpeg"})); }).finally(()=>{ delete pend[id]; });
+    return pend[id];
+  };
+  let tm = null;
+  window.bu = id => {
+    if(cache[id]) return cache[id];
+    window.imgUrl(id).then(()=>{ clearTimeout(tm); tm = setTimeout(()=>{ if(!addKey){ keepDraft(); renderList(); } }, 150); }).catch(()=>{});
+    return PH;
+  };
+})();
+let mcp = null, rows = []; // rows: {book, n, text, date}
+const $ = id => document.getElementById(id);
+const mapRow = v => ({book:String(v[0]).trim(), n:parseInt(v[1],10)||0, text:String(v[2]), date:v[3]||"", img:v[4]?String(v[4]).trim():"", imp:String(v[5]||"").trim()==="1", title:String(v[6]||"").trim()});
+const ids = s => String(s||"").split(",").map(x=>x.trim()).filter(Boolean);
+const NEW = "__new__";
+
+function setStatus(t, err){ const s=$("status"); s.textContent=t; s.className="msg"+(err?" err":""); }
+function errText(e){
+  switch(e && e.code){
+    case "bad_key": return "کلید دسترسی اشتباه است؛ در ⚙️ تنظیمات دوباره وارد کن.";
+    case "network": return "اتصال برقرار نشد؛ اینترنت و آدرس اسکریپت را چک کن.";
+    case "not_configured": return "ابتدا اتصال را در ⚙️ تنظیمات انجام بده.";
+    case "needs_reauth": return "اتصال گوگل شیت منقضی شده؛ در تنظیمات کانکتورها دوباره وصل کن.";
+    case "server_not_connected": return "کانکتور Google Sheets به حساب تو وصل نیست.";
+    case "approval_required": case "not_granted": return "اجازه دسترسی به شیت داده نشد.";
+    case "server_unavailable": case "upstream_error": return "سرور پاسخ نداد؛ کمی بعد دوباره امتحان کن.";
+    default: return "خطا: " + ((e && e.message) || "نامشخص");
+  }
+}
+function cacheSave(){ try{ localStorage.setItem("bn_rows", JSON.stringify(rows)); }catch(e){} }
+function cacheLoad(){ try{ const r=JSON.parse(localStorage.getItem("bn_rows")||"[]"); if(Array.isArray(r)) rows=r; }catch(e){} }
+
+const books = () => [...new Set(rows.map(r => r.book))];
+const lastNum = b => rows.filter(r => r.book===b).reduce((m,r)=>Math.max(m,r.n||0),0);
+
+function fillSelects(keepA, keepB){
+  const bs = books();
+  const a = $("bookSel"), b = $("revSel");
+  a.innerHTML = bs.map(x=>`<option>${esc(x)}</option>`).join("") + `<option value="${NEW}">➕ کتاب جدید…</option>`;
+  b.innerHTML = bs.length ? bs.map(x=>`<option>${esc(x)}</option>`).join("") : `<option value="">(هنوز کتابی نیست)</option>`;
+  if(keepA && [...a.options].some(o=>o.value===keepA)) a.value = keepA; else if(!bs.length) a.value = NEW;
+  if(keepB && bs.includes(keepB)) b.value = keepB;
+  onBookChange(); renderList(); renderBooks();
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function curBook(){ return $("bookSel").value===NEW ? $("newBook").value.trim() : $("bookSel").value; }
+function onBookChange(){
+  const isNew = $("bookSel").value===NEW;
+  $("newBook").classList.toggle("hide", !isNew);
+  updateNext();
+}
+function updateNext(){
+  const b = curBook();
+  $("nextNum").textContent = b ? `شماره نکته بعدی: ${lastNum(b)+1}` : "";
+}
+let addKey = null, selKey = null, editKey = null, editKeep = null, editNew = [], editDraft = null;
+function resetEditImg(){ editNew.forEach(o=>{ try{ URL.revokeObjectURL(o.url); }catch(e){} }); editNew=[]; editKeep=null; editDraft=null; }
+function keepDraft(){ if(editKey && $("editTxt")) editDraft = {t:$("editTxt").value, ttl:$("editTtl").value}; }
+const nrm = x => String(x||"").replace(/ي/g,"ی").replace(/ك/g,"ک").toLowerCase();
+function qry(){ return $("srch") ? $("srch").value.trim() : ""; }
+function vis(b, noAll){
+  const o = $("impOnly") && $("impOnly").checked, q = nrm(qry()), all = !noAll && !!q && $("srchAll") && $("srchAll").checked;
+  return rows.filter(r=>(all || r.book===b) && (!o || r.imp) && (!q || nrm(r.text+" "+(r.title||"")).includes(q)))
+    .sort((x,y)=> all ? (x.book<y.book?-1:x.book>y.book?1:x.n-y.n) : x.n-y.n);
+}
+function hl(t){
+  const q = qry(), e = esc(t); if(!q) return e;
+  const re = new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/[یي]/g,"[یي]").replace(/[کك]/g,"[کك]"), "gi");
+  try{ return e.replace(re, m=>`<mark>${m}</mark>`); }catch(x){ return e; }
+}
+function renderList(){
+  const b = $("revSel").value, L = $("list");
+  if(!b){ L.innerHTML = '<div class="msg">کتابی ثبت نشده است.</div>'; return; }
+  const items = vis(b);
+  if(!items.length){ L.innerHTML = '<div class="msg">' + (qry() ? "نتیجه‌ای پیدا نشد." : (($("impOnly")&&$("impOnly").checked) ? "نکته مهمی ثبت نشده است." : "نکته‌ای ثبت نشده است.")) + '</div>'; return; }
+  L.innerHTML = (qry() ? `<div class="msg">${items.length} نتیجه</div>` : "") + items.map(r=>{
+    const k = r.book+"|"+r.n, sel = selKey === k, ed = editKey === k, ad = addKey === k;
+    let inner = (r.imp?"⭐ ":"") + (r.title?`<b>${hl(r.title)}</b><br>`:"") + hl(r.text);
+    if(ed){
+      const lb = 'class="btn alt" style="text-align:center;padding:8px;font-size:14px"';
+      const keep = editKeep || ids(r.img);
+      const wrapS = 'style="position:relative;display:inline-block"', imS = 'style="width:90px;height:90px;object-fit:cover;border-radius:8px"';
+      const thumbs = keep.map((id,i)=>`<span ${wrapS}><img src="${bu(id)}" alt="" ${imS}><button class="imgx" data-act="rmold" data-i="${i}">✕</button></span>`).join("") + editNew.map((o,i)=>`<span ${wrapS}><img src="${o.url}" alt="" ${imS}><button class="imgx" data-act="rmnew" data-i="${i}">✕</button></span>`).join("");
+      inner = `<input id="editTtl" placeholder="موضوع" value="${esc(editDraft?editDraft.ttl:(r.title||""))}" style="margin-bottom:6px"><textarea id="editTxt" style="min-height:90px">${esc(editDraft?editDraft.t:r.text)}</textarea><div style="margin-top:8px">${thumbs?`<div style="display:flex;flex-wrap:wrap;gap:8px">${thumbs}</div>`:'<div class="msg">بدون تصویر</div>'}<div class="acts"><label ${lb} for="imgEdit">🖼 افزودن عکس</label><label ${lb} for="imgEditCam">📷 دوربین</label></div></div>`;
+    }
+    let extra = "";
+    if(ed) extra = `<div class="acts"><button class="btn" data-act="saveEdit">ذخیره تغییر</button><button class="btn alt" data-act="cancel">انصراف</button></div>`;
+    else if(ad) extra = `<div style="margin-top:10px;border-top:1px dashed var(--bd);padding-top:8px"><div class="msg">نکته‌ی جدید بعد از نکته‌ی ${r.n} قرار می‌گیرد (می‌شود شماره‌ی ${r.n+1} و نکات بعدی یکی جلو می‌روند)</div><input id="addTtl" placeholder="موضوع (اختیاری)" style="margin-bottom:6px"><textarea id="addTxt" style="min-height:90px" placeholder="متن نکته"></textarea><label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="addImp" style="width:auto"> ⭐ مهم</label><div class="acts"><button class="btn" data-act="addsave">ثبت نکته</button><button class="btn alt" data-act="addcancel">انصراف</button></div></div>`;
+    else if(sel) extra = `<div class="acts"><button class="btn" data-act="edit">✏️ اصلاح</button><button class="btn alt" data-act="imp">${r.imp?"☆ برداشتن مهم":"⭐ مهم"}</button><button class="btn rec" data-act="del">🗑 حذف</button><button class="btn alt" data-act="cancel">انصراف</button></div><div class="acts" style="align-items:center"><button class="btn alt" data-act="addafter" title="افزودن نکته‌ی جدید بعد از این نکته" style="flex:none;width:40px;height:40px;border-radius:50%;padding:0;font-size:22px;line-height:1">＋</button><span class="msg" style="padding:0">نکته‌ی جدید بعد از این</span></div>`;
+    return `<div class="note${sel||ed||ad?" sel":""}" data-n="${r.n}" data-b="${esc(r.book)}"><div class="num">${r.n}</div><div class="body">${inner}<small>${($("srchAll")&&$("srchAll").checked&&qry())?esc(r.book)+" · ":""}${esc(r.date||"")}${r.img?` <button class="imgbtn" data-act="img" title="نمایش تصویر">🖼${ids(r.img).length>1?" "+ids(r.img).length:""}</button>`:""}</small>${extra}</div></div>`;
+  }).join("");
+  if(editKey){ const t=$("editTxt"); if(t){ t.focus(); } }
+  if(addKey){ const t=$("addTxt"); if(t){ t.focus(); } }
+}
+$("list").addEventListener("click", ev => {
+  if(ev.target.closest("textarea, input, label")) return;
+  const act = ev.target.closest("[data-act]");
+  const el = ev.target.closest(".note"); if(!el) return;
+  const b = el.dataset.b || $("revSel").value, n = parseInt(el.dataset.n,10), k = b+"|"+n;
+  if(act){
+    const a = act.dataset.act;
+    if(a==="img"){ const r = rows.find(r=>r.book===b && r.n===n); const IL = r ? ids(r.img) : []; if(IL.length) Promise.all(IL.map(imgUrl)).then(openOv).catch(()=>{ $("spMsg").textContent = "بارگذاری تصویر ناموفق بود."; }); return; }
+    if(a==="imp"){ toggleImp(b, n); return; }
+    if(a==="del"){ delNote(b, n); return; }
+    if(a==="edit"){ resetEditImg(); const r0 = rows.find(r=>r.book===b && r.n===n); editKeep = r0 ? ids(r0.img) : []; editKey = k; renderList(); return; }
+    if(a==="rmold"){ keepDraft(); const r1 = rows.find(r=>r.book===b && r.n===n); if(!editKeep) editKeep = ids(r1.img); editKeep.splice(parseInt(act.dataset.i,10),1); renderList(); return; }
+    if(a==="rmnew"){ keepDraft(); const o = editNew.splice(parseInt(act.dataset.i,10),1)[0]; if(o){ try{ URL.revokeObjectURL(o.url); }catch(e){} } renderList(); return; }
+    if(a==="saveEdit"){ saveEdit(b, n); return; }
+    if(a==="addafter"){ addKey = k; renderList(); return; }
+    if(a==="addcancel"){ addKey = null; renderList(); return; }
+    if(a==="addsave"){ addAfter(b, n); return; }
+    if(a==="cancel"){ resetEditImg(); selKey=null; editKey=null; addKey=null; renderList(); return; }
+  }
+  if(editKey || addKey) return;
+  selKey = (selKey === k) ? null : k; renderList();
+});
+
+let ovList = [], ovIdx = 0;
+function showOv(){ $("ovimg").src = ovList[ovIdx]; $("ovc").textContent = ovList.length>1 ? (ovIdx+1)+" / "+ovList.length : ""; $("ovp").classList.toggle("hide", ovList.length<2); $("ovn").classList.toggle("hide", ovList.length<2); }
+function openOv(IL){ ovList=IL; ovIdx=0; showOv(); $("ov").classList.remove("hide"); }
+function stepOv(d){ if(ovList.length<2) return; ovIdx=(ovIdx+d+ovList.length)%ovList.length; showOv(); }
+function closeOv(){ $("ov").classList.add("hide"); $("ovimg").removeAttribute("src"); ovList=[]; }
+$("ov").onclick = closeOv; $("ovx").onclick = e => { e.stopPropagation(); closeOv(); };
+$("ovp").onclick = e => { e.stopPropagation(); stepOv(-1); }; $("ovn").onclick = e => { e.stopPropagation(); stepOv(1); };
+let tx0 = null;
+$("ov").addEventListener("touchstart", e => { tx0 = e.touches[0].clientX; }, {passive:true});
+$("ov").addEventListener("touchend", e => { if(tx0===null) return; const dx = e.changedTouches[0].clientX - tx0; tx0 = null; if(Math.abs(dx) > 60){ e.preventDefault(); stepOv(dx<0 ? 1 : -1); } });
+document.addEventListener("keydown", e => { if(e.key==="Escape") closeOv(); if(e.key==="ArrowRight") stepOv(-1); if(e.key==="ArrowLeft") stepOv(1); });
+
+function scrollBottom(){
+  setTimeout(() => {
+    try{ $("toTop").scrollIntoView({block:"end"}); }catch(e){}
+    try{ window.scrollTo(0, document.documentElement.scrollHeight); }catch(e){}
+  }, 80);
+}
+async function addAfter(book, n){
+  const t = ($("addTxt").value || "").trim(), ttl = ($("addTtl").value || "").trim(), imp = $("addImp").checked;
+  if(!t){ $("spMsg").textContent = "متن نکته خالی است."; return; }
+  if(!mcp){ $("spMsg").textContent = "اتصال به شیت فعال نیست."; return; }
+  $("spMsg").textContent = "در حال افزودن و شماره‌گذاری مجدد…";
+  try{
+    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:G"}, {cache:{refresh:true}});
+    const vals = ((res.payload && res.payload.values) || []).map(v=>[String(v[0]||"").trim(), parseInt(v[1],10)||0, v[2]||"", v[3]||"", v[4]||"", v[5]||"", v[6]||""]);
+    const idx = vals.findIndex(v=>v[0]===book && v[1]===n);
+    if(idx<0){ $("spMsg").textContent = "نکته‌ی مرجع در شیت پیدا نشد؛ لیست دوباره خوانده شد."; addKey=null; selKey=null; await load(); return; }
+    vals.splice(idx+1, 0, [book, n+0.5, t, new Date().toLocaleDateString("fa-IR"), "", imp ? "1" : "", ttl]);
+    const same = vals.map((v,i)=>({v,i})).filter(o=>o.v[0]===book).sort((x,y)=>x.v[1]-y.v[1] || x.i-y.i);
+    same.forEach((o,q)=>{ o.v[1] = q+1; });
+    await mcp.callTool(SRV, "update_values", {spreadsheetId:SID, range:`Sheet1!A2:G${vals.length+1}`, values:vals});
+    rows = vals.filter(v=>v[0] && v[2]).map(mapRow);
+    cacheSave(); addKey=null; selKey=null;
+    $("spMsg").textContent = `✓ نکته‌ی جدید به‌عنوان شماره‌ی ${n+1} اضافه شد و شماره‌ی نکات بعدی مرتب شد.`;
+    fillSelects($("bookSel").value, book);
+  }catch(e){ $("spMsg").textContent = errText(e) + " (وضعیت شیت را چک کن و «به‌روزرسانی» را بزن.)"; }
+}
+async function toggleImp(book, n){
+  if(!mcp){ $("spMsg").textContent="اتصال به شیت فعال نیست."; return; }
+  $("spMsg").textContent = "در حال به‌روزرسانی…";
+  try{
+    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:G"}, {cache:{refresh:true}});
+    const vals = (res.payload && res.payload.values) || [];
+    const idx = vals.findIndex(v=>String(v[0]||"").trim()===book && (parseInt(v[1],10)||0)===n);
+    if(idx<0){ $("spMsg").textContent="این نکته در شیت پیدا نشد؛ لیست دوباره خوانده شد."; selKey=null; await load(); return; }
+    const now = String(vals[idx][5]||"").trim()==="1";
+    await mcp.callTool(SRV, "update_values", {spreadsheetId:SID, range:`Sheet1!F${idx+2}`, values:[[now?"":"1"]]});
+    const r = rows.find(r=>r.book===book && r.n===n); if(r) r.imp = !now;
+    cacheSave(); selKey=null; $("spMsg").textContent = now ? "علامت مهم برداشته شد." : "✓ به‌عنوان مهم علامت خورد.";
+    renderList();
+  }catch(e){ $("spMsg").textContent = errText(e); }
+}
+
+async function saveEdit(book, n){
+  const t = ($("editTxt").value || "").trim();
+  if(!t){ $("spMsg").textContent = "متن نکته نمی‌تواند خالی باشد."; return; }
+  if(!mcp){ $("spMsg").textContent = "اتصال به شیت فعال نیست."; return; }
+  if(typeof stopSpeak==="function") stopSpeak();
+  $("spMsg").textContent = "در حال ذخیره تغییر…";
+  try{
+    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:G"}, {cache:{refresh:true}});
+    const vals = (res.payload && res.payload.values) || [];
+    const idx = vals.findIndex(v=>String(v[0]||"").trim()===book && (parseInt(v[1],10)||0)===n);
+    if(idx<0){ $("spMsg").textContent="این نکته در شیت پیدا نشد؛ لیست دوباره خوانده شد."; selKey=null; editKey=null; await load(); return; }
+    const ttl = ($("editTtl").value || "").trim(), ov = vals[idx];
+    const oldIds = ids(ov[4]), keepIds = editKeep ? editKeep.slice() : oldIds.slice(); let A = null;
+    if(editNew.length || keepIds.length !== oldIds.length){
+      A = await claude.use("assets");
+      if(!A){ $("spMsg").textContent = "ذخیره تصویر در این نمایش ممکن نیست."; return; }
+      for(let q=0;q<editNew.length;q++){ $("spMsg").textContent = `در حال آپلود تصویر ${q+1} از ${editNew.length}…`; keepIds.push((await A.upload(editNew[q].blob)).id); }
+    }
+    const newImg = keepIds.join(",");
+    await mcp.callTool(SRV, "update_values", {spreadsheetId:SID, range:`Sheet1!C${idx+2}:G${idx+2}`, values:[[t, ov[3]||"", newImg, ov[5]||"", ttl]]});
+    if(A){ for(const id of oldIds){ if(!keepIds.includes(id)){ try{ await A.delete(id); }catch(e){} } } }
+    const r = rows.find(r=>r.book===book && r.n===n); if(r){ r.text = t; r.title = ttl; r.img = newImg; }
+    resetEditImg();
+    cacheSave(); selKey=null; editKey=null;
+    $("spMsg").textContent = "✓ تغییر در اپ و شیت ذخیره شد.";
+    renderList();
+  }catch(e){
+    $("spMsg").textContent = errText(e) + " (وضعیت شیت را چک کن و «به‌روزرسانی» را بزن.)";
+  }
+}
+
+async function delNote(book, n){
+  if(!mcp){ $("spMsg").textContent="اتصال به شیت فعال نیست."; return; }
+  if(typeof stopSpeak==="function") stopSpeak();
+  $("spMsg").textContent = "در حال حذف و شماره‌گذاری مجدد…";
+  try{
+    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:G"}, {cache:{refresh:true}});
+    const vals = ((res.payload && res.payload.values) || []).map(v=>[String(v[0]||"").trim(), parseInt(v[1],10)||0, String(v[2]||""), v[3]||"", v[4]?String(v[4]).trim():"", String(v[5]||"").trim(), String(v[6]||"").trim()]);
+    const idx = vals.findIndex(v=>v[0]===book && v[1]===n);
+    const oldImgs = idx>=0 ? ids(vals[idx][4]) : [];
+    if(idx<0){ $("spMsg").textContent="این نکته در شیت پیدا نشد؛ لیست دوباره خوانده شد."; selKey=null; await load(); return; }
+    vals.splice(idx,1);
+    // شماره‌گذاری مجدد همان کتاب (ترتیب فعلی شماره‌ها حفظ می‌شود)
+    const same = vals.map((v,i)=>({v,i})).filter(o=>o.v[0]===book).sort((x,y)=>x.v[1]-y.v[1]||x.i-y.i);
+    same.forEach((o,k)=>{ o.v[1]=k+1; });
+    const total = vals.length; // ردیف‌های باقی‌مانده
+    if(total>0){
+      await mcp.callTool(SRV, "update_values", {spreadsheetId:SID, range:`Sheet1!A2:G${total+1}`, values:vals});
+    }
+    await mcp.callTool(SRV, "batch_clear_values", {spreadsheetId:SID, ranges:[`Sheet1!A${total+2}:G${total+2}`]});
+    rows = vals.filter(v=>v[0]&&v[2]).map(v=>({book:v[0], n:v[1], text:v[2], date:v[3], img:v[4], imp:v[5]==="1", title:v[6]}));
+    if(oldImgs.length){ try{ const A = await claude.use("assets"); if(A) for(const id of oldImgs){ try{ await A.delete(id); }catch(e){} } }catch(e){} }
+    cacheSave(); selKey=null; editKey=null;
+    $("spMsg").textContent = "✓ نکته حذف شد و شماره‌ها در اپ و شیت به‌روز شدند.";
+    fillSelects($("bookSel").value, book);
+  }catch(e){
+    $("spMsg").textContent = errText(e) + " (وضعیت شیت را چک کن و «به‌روزرسانی» را بزن.)";
+  }
+}
+
+async function load(){
+  if(!mcp){ setStatus("اتصال به شیت در این نمایش ممکن نیست؛ فقط نسخه ذخیره‌شده نشان داده می‌شود.", true); return; }
+  setStatus("در حال خواندن از گوگل شیت…");
+  try{
+    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:G"}, {cache:{refresh:true}});
+    const vals = (res.payload && res.payload.values) || [];
+    rows = vals.filter(v=>v[0] && v[2]).map(mapRow);
+    cacheSave();
+    setStatus("✓ متصل به گوگل شیت — " + rows.length + " نکته");
+    fillSelects($("bookSel").value, $("revSel").value);
+  }catch(e){ setStatus(errText(e), true); }
+}
+
+let imgBlobs = [];
+function compress(file){
+  return new Promise((res,rej)=>{
+    const u = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const m = 1600, k = Math.min(1, m/Math.max(im.width, im.height));
+      const c = document.createElement("canvas"); c.width = Math.round(im.width*k); c.height = Math.round(im.height*k);
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      c.toBlob(bl => { URL.revokeObjectURL(u); bl ? res(bl) : rej(new Error("تبدیل تصویر ناموفق بود")); }, "image/jpeg", 0.85);
+    };
+    im.onerror = () => { URL.revokeObjectURL(u); rej(new Error("این تصویر باز نشد")); };
+    im.src = u;
+  });
+}
+function clearImg(){ imgBlobs.forEach(o=>{ try{ URL.revokeObjectURL(o.url); }catch(e){} }); imgBlobs=[]; $("imgIn").value=""; $("imgCam").value=""; renderPrev(); }
+function renderPrev(){ $("imgPrev").innerHTML = imgBlobs.map((o,i)=>`<span style="position:relative;display:inline-block"><img src="${o.url}" alt="" style="width:90px;height:90px;object-fit:cover;border-radius:8px"><button class="imgx" data-i="${i}">✕</button></span>`).join(""); }
+$("imgPrev").onclick = e => { const bt = e.target.closest("button[data-i]"); if(!bt) return; const o = imgBlobs.splice(parseInt(bt.dataset.i,10),1)[0]; if(o){ try{ URL.revokeObjectURL(o.url); }catch(x){} } renderPrev(); };
+$("imgIn").onchange = () => onPick($("imgIn"));
+$("imgCam").onchange = () => onPick($("imgCam"));
+async function onPick(inp){
+  const fs = [...inp.files]; inp.value = ""; if(!fs.length) return;
+  let full = false;
+  try{
+    for(const f of fs){ if(imgBlobs.length >= 10){ full = true; break; } const bl = await compress(f); imgBlobs.push({blob:bl, url:URL.createObjectURL(bl)}); }
+    renderPrev();
+    $("saveMsg").textContent = full ? "حداکثر ۱۰ تصویر برای هر نکته." : imgBlobs.length + " تصویر آماده است.";
+  }catch(e){ $("saveMsg").textContent = e.message; }
+}
+
+async function save(){
+  if(on) stopRec();
+  const b = curBook(); let t = $("txt").value.trim();
+  if(!b){ $("saveMsg").textContent="نام کتاب را وارد کن."; return; }
+  if(!t && !imgBlobs.length){ $("saveMsg").textContent="متن نکته یا تصویر لازم است."; return; }
+  if(!t) t = "(تصویر)";
+  if(!mcp){ $("saveMsg").textContent="اتصال به شیت فعال نیست."; return; }
+  $("save").disabled = true; $("saveMsg").textContent = "در حال ثبت…";
+  try{
+    let imgId = "";
+    if(imgBlobs.length){
+      const A = await claude.use("assets");
+      if(!A){ $("saveMsg").textContent = "ذخیره تصویر در این نمایش ممکن نیست؛ نکته را بدون تصویر ثبت کن."; return; }
+      const got = [];
+      for(let q=0;q<imgBlobs.length;q++){ $("saveMsg").textContent = `در حال آپلود تصویر ${q+1} از ${imgBlobs.length}…`; got.push((await A.upload(imgBlobs[q].blob)).id); }
+      imgId = got.join(",");
+    }
+    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:G"}, {cache:{refresh:true}});
+    const vals = (res.payload && res.payload.values) || [];
+    const n = vals.filter(v=>String(v[0]||"").trim()===b).reduce((m,v)=>Math.max(m,parseInt(v[1],10)||0),0) + 1;
+    const date = new Date().toLocaleDateString("fa-IR");
+    await mcp.callTool(SRV, "append_values", {spreadsheetId:SID, range:"Sheet1!A1", values:[[b, n, t, date, imgId, $("impChk").checked ? "1" : "", $("ttl").value.trim()]]});
+    rows = vals.filter(v=>v[0] && v[2]).map(mapRow);
+    rows.push({book:b, n, text:t, date, img:imgId, imp:$("impChk").checked, title:$("ttl").value.trim()}); cacheSave();
+    $("ttl").value = ""; $("impChk").checked = false; $("txt").value = ""; clearImg(); $("saveMsg").textContent = `✓ نکته شماره ${n} برای «${b}» ثبت شد.`;
+    fillSelects(b, b); $("bookSel").value = b; onBookChange();
+  }catch(e){
+    $("saveMsg").textContent = errText(e) + " (برای اطمینان، شیت را چک کن؛ ممکن است ثبت شده باشد.)";
+  }finally{ $("save").disabled = false; }
+}
+
+// ضبط صدا
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, on = false;
+function micUI(v){ on=v; $("mic").textContent = v ? "⏹ توقف ضبط" : "🎤 ضبط صدا"; }
+function stopRec(){
+  micUI(false);
+  const r = rec; rec = null;
+  if(!r) return;
+  r.onresult = null; r.onend = null; r.onerror = null;
+  try{ r.stop(); }catch(e){}
+  try{ r.abort(); }catch(e){}
+  $("saveMsg").textContent = "ضبط متوقف شد.";
+}
+function mic(){
+  if(on){ stopRec(); return; }
+  if(!SR){ $("saveMsg").textContent = "این مرورگر تبدیل صدا به متن را پشتیبانی نمی‌کند؛ از Chrome یا Safari استفاده کن یا از میکروفون کیبورد گوشی کمک بگیر."; return; }
+  const r = new SR(); rec = r; r.lang = "fa-IR"; r.continuous = true; r.interimResults = true;
+  const base = $("txt").value ? $("txt").value.trim() + " " : "";
+  r.onresult = ev => {
+    if(rec !== r) return;
+    let fin = "", tmp = "";
+    for(let i=0;i<ev.results.length;i++){ (ev.results[i].isFinal ? (fin += ev.results[i][0].transcript) : (tmp += ev.results[i][0].transcript)); }
+    $("txt").value = base + fin + tmp;
+  };
+  r.onend = () => { if(rec === r){ rec = null; micUI(false); } };
+  r.onerror = e => { if(rec !== r) return; rec = null; micUI(false); $("saveMsg").textContent = e.error==="not-allowed" ? "اجازه میکروفون داده نشده." : "خطای ضبط: " + e.error; };
+  try{ r.start(); micUI(true); $("saveMsg").textContent="در حال گوش دادن… برای پایان دوباره دکمه را بزن."; }catch(e){ rec=null; micUI(false); }
+}
+
+function tab(n){
+  if(n!==2 && typeof stopSpeak==="function") stopSpeak();
+  $("p1").classList.toggle("hide", n!==1); $("p2").classList.toggle("hide", n!==2); $("p3").classList.toggle("hide", n!==3);
+  $("t1").classList.toggle("on", n===1); $("t2").classList.toggle("on", n===2); $("t3").classList.toggle("on", n===3);
+  if(n===3){ bkSel=null; bkMode=null; renderBooks(); }
+  if(n===2){
+    const cb = curBook();
+    if(cb && books().includes(cb)){ $("revSel").value = cb; selKey=null; editKey=null; }
+    addKey = null; renderList(); scrollBottom();
+  }
+}
+$("t1").onclick = () => tab(1); $("t2").onclick = () => tab(2); $("t3").onclick = () => tab(3);
+$("bookSel").onchange = onBookChange; $("newBook").oninput = updateNext;
+$("revSel").onchange = () => { addKey=null; selKey=null; editKey=null; stopSpeak(); $("spMsg").textContent=""; renderList(); scrollBottom(); }; $("reload").onclick = load;
+$("mic").onclick = mic; $("clr").onclick = () => { $("txt").value=""; };
+$("save").onclick = save;
+
+
+// خواندن نکات با صدا
+let speaking = false, spId = 0;
+const TTS = window.speechSynthesis;
+function spUI(v){ speaking=v; $("speak").textContent = v ? "⏹ توقف خواندن" : "🔊 خواندن نکات"; }
+function stopSpeak(){ spId++; try{ TTS && TTS.cancel(); }catch(e){} spUI(false); }
+function speak(){
+  if(speaking){ stopSpeak(); $("spMsg").textContent=""; return; }
+  if(!TTS){ $("spMsg").textContent="این مرورگر خواندن متن با صدا را پشتیبانی نمی‌کند."; return; }
+  const b = $("revSel").value;
+  const items = vis(b, true);
+  if(!items.length){ $("spMsg").textContent="نکته‌ای برای خواندن نیست."; return; }
+  const voices = TTS.getVoices();
+  const fa = voices.find(v=>/^fa/i.test(v.lang));
+  if(!fa) $("spMsg").textContent = "صدای فارسی روی این دستگاه پیدا نشد؛ ممکن است تلفظ درست نباشد. (از تنظیمات گوشی، موتور تبدیل متن به گفتار فارسی نصب کن.)";
+  else $("spMsg").textContent = "در حال خواندن…";
+  const id = ++spId; spUI(true); TTS.cancel();
+  items.forEach((r, i) => {
+    const u = new SpeechSynthesisUtterance("نکته شماره " + r.n + ". " + (r.title ? r.title + ". " : "") + r.text);
+    u.lang = "fa-IR"; if(fa) u.voice = fa; u.rate = 0.95;
+    u.onend = () => { if(id===spId && i===items.length-1){ spUI(false); $("spMsg").textContent="خواندن تمام شد."; } };
+    u.onerror = () => { if(id===spId && i===items.length-1) spUI(false); };
+    TTS.speak(u);
+  });
+}
+function printNotes(){
+  const b = $("revSel").value;
+  const items = rows.filter(r=>r.book===b).sort((x,y)=>x.n-y.n);
+  if(!b || !items.length){ $("spMsg").textContent = "نکته‌ای برای چاپ نیست."; return; }
+  $("pa").innerHTML = `<h2>${esc(b)}</h2>` + items.map(r=>`<div class="pn"><b>${r.n}.</b>${esc(r.text)}</div>`).join("");
+  $("spMsg").textContent = "در پنجره‌ی چاپ، مقصد را «Save as PDF» بگذار.";
+  const imgs = [...$("pa").querySelectorAll("img")];
+  Promise.all(imgs.map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; }))).then(() => {
+    try{ window.print(); }catch(e){ $("spMsg").textContent = "چاپ در این نمایش ممکن نیست؛ لینک اپ را در Chrome باز کن و دوباره امتحان کن."; }
+  });
+}
+const PDF_DEF = {head:25, title:16, body:16, thumb:180, embed:true};
+function pdfCfg(){ try{ return Object.assign({}, PDF_DEF, JSON.parse(localStorage.getItem("bn_pdf")||"{}")); }catch(e){ return Object.assign({}, PDF_DEF); } }
+function imgToData(id){
+  return new Promise(res => { const i = new Image(); i.onload = () => { try{ const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; c.getContext("2d").drawImage(i,0,0); res(c.toDataURL("image/jpeg",0.9)); }catch(e){ res(null); } }; i.onerror = () => res(null); imgUrl(id).then(u => { i.src = u; }).catch(() => res(null)); });
+}
+async function exportPdf(cfg){
+  const b = $("revSel").value;
+  const items = vis(b, true);
+  if(!b || !items.length){ $("spMsg").textContent = "نکته‌ای برای خروجی نیست."; return; }
+  let D = null; try{ D = window.claude ? await claude.use("downloads") : null; }catch(e){}
+  if(!D){ $("spMsg").textContent = "ذخیره فایل در این نمایش ممکن نیست؛ لینک اپ را در Chrome باز کن."; return; }
+  $("spMsg").textContent = "در حال ساخت PDF…";
+  try{
+    const W=1240, H=1754, M=100, F='Vazirmatn,Tahoma,"Segoe UI",sans-serif', px = pt => Math.round(pt*W/595);
+    const hp=px(cfg.head), tp=px(cfg.title), bp=px(cfg.body), T=cfg.thumb;
+    const lh=Math.round(bp*1.7), tlh=Math.round(tp*1.7), ind=Math.max(70, Math.round(bp*2));
+    const pages=[]; let cv, cx, y;
+    const setF = (bold,sz) => { cx.font = (bold?"bold ":"") + sz + "px " + F; };
+    const newPage = () => { cv=document.createElement("canvas"); cv.width=W; cv.height=H; cx=cv.getContext("2d"); cx.fillStyle="#fff"; cx.fillRect(0,0,W,H); cx.fillStyle="#000"; cx.direction="rtl"; cx.textAlign="right"; pages.push(cv); y=M; setF(false,bp); };
+    const wrap = (t,w) => { const out=[]; t.split(/\n/).forEach(par => { let line=""; par.split(/\s+/).forEach(wd => { const tr = line ? line+" "+wd : wd; if(line && cx.measureText(tr).width>w){ out.push(line); line=wd; } else line=tr; }); out.push(line); }); return out; };
+    newPage(); setF(true,hp); cx.fillText(b, W-M, y+Math.round(hp*0.8)); y += Math.round(hp*1.9); setF(false,bp);
+    for(const r of items){
+      const hasImg = ids(r.img).length > 0, tw = W-2*M-ind-(hasImg?T+40:0);
+      setF(true,tp); const tl = r.title ? wrap(r.title, tw) : [];
+      setF(false,bp); const lines = wrap(r.text, tw);
+      const ims = [];
+      for(const id of ids(r.img).slice(0,3)){ const im = await imgUrl(id).then(u => new Promise(res => { const i=new Image(); i.onload=()=>res(i); i.onerror=()=>res(null); i.src=u; })).catch(()=>null); if(im){ const k=Math.min(T/im.width, T/im.height, 1); ims.push({im, w:im.width*k, h:im.height*k}); } }
+      const fl = tl.length ? tlh : lh;
+      if(y + Math.max(fl, ims.length?ims[0].h:0) > H-M) newPage();
+      const pg = pages.length; let ty = y;
+      ims.forEach(o => { if(ty+o.h <= H-M){ cx.drawImage(o.im, M, ty, o.w, o.h); ty += o.h+10; } });
+      setF(true,bp); cx.fillText(r.n+".", W-M, y+Math.round(fl*0.8));
+      if(tl.length){ setF(true,tp); for(const ln of tl){ if(y+tlh > H-M){ newPage(); setF(true,tp); } cx.fillText(ln, W-M-ind, y+Math.round(tlh*0.8)); y += tlh; } }
+      setF(false,bp);
+      for(const ln of lines){ if(y+lh > H-M) newPage(); cx.fillText(ln, W-M-ind, y+Math.round(lh*0.8)); y += lh; }
+      if(ims.length && pages.length===pg && y < ty) y = ty;
+      y += 24; cx.fillStyle="#ccc"; cx.fillRect(M, y-12, W-2*M, 2); cx.fillStyle="#000";
+    }
+    let payload = null;
+    if(cfg.embed){
+      const all = rows.filter(r=>r.book===b).sort((x,y)=>x.n-y.n), notes = [];
+      for(let q=0;q<all.length;q++){
+        const r = all[q]; $("spMsg").textContent = `در حال آماده‌سازی داده‌ی بازیابی (${q+1} از ${all.length})…`;
+        const imgs = []; for(const id of ids(r.img)){ const u = await imgToData(id); if(u) imgs.push(u); }
+        notes.push({n:r.n, title:r.title||"", text:r.text, date:r.date||"", imp:!!r.imp, imgs});
+      }
+      payload = JSON.stringify({app:"book-notes", v:1, book:b, notes});
+    }
+    $("spMsg").textContent = "در حال ساخت فایل…";
+    const jpgs = [];
+    for(const c of pages){ const bl = await new Promise(res => c.toBlob(res, "image/jpeg", 0.88)); jpgs.push(new Uint8Array(await bl.arrayBuffer())); }
+    const enc = new TextEncoder(), chunks = [], offs = []; let pos = 0;
+    const pb = payload ? enc.encode("\n%%BKNOTES-V1-BEGIN\n" + payload + "\n%%BKNOTES-V1-END\n") : null;
+    const push = u => { chunks.push(u); pos += u.length; };
+    const str = s => push(enc.encode(s));
+    const obj = (id, fn) => { offs[id]=pos; str(id+" 0 obj\n"); fn(); str("endobj\n"); };
+    const n = jpgs.length;
+    str("%PDF-1.4\n");
+    obj(1, () => str(`<< /Type /Catalog /Pages 2 0 R${pb?` /BookNotes ${3*n+3} 0 R`:""} >>\n`));
+    obj(2, () => str(`<< /Type /Pages /Count ${n} /Kids [${jpgs.map((_,i)=>(5+3*i)+" 0 R").join(" ")}] >>\n`));
+    jpgs.forEach((j,i) => {
+      obj(3+3*i, () => { str(`<< /Type /XObject /Subtype /Image /Width ${W} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${j.length} >>\nstream\n`); push(j); str("\nendstream\n"); });
+      const c = "q 595 0 0 842 0 0 cm /Im0 Do Q";
+      obj(4+3*i, () => str(`<< /Length ${c.length} >>\nstream\n${c}\nendstream\n`));
+      obj(5+3*i, () => str(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 ${3+3*i} 0 R >> >> /Contents ${4+3*i} 0 R >>\n`));
+    });
+    if(pb) obj(3*n+3, () => { str(`<< /Length ${pb.length} >>\nstream\n`); push(pb); str("\nendstream\n"); });
+    const xr = pos, total = 3*n+3+(pb?1:0);
+    str(`xref\n0 ${total}\n0000000000 65535 f \n`);
+    for(let id=1; id<total; id++) str(String(offs[id]).padStart(10,"0") + " 00000 n \n");
+    str(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);
+    const blob = new Blob(chunks, {type:"application/pdf"});
+    await D.save({filename: b.replace(/[\\/:*?"<>|]/g,"-") + ".pdf", data: blob});
+    $("spMsg").textContent = "✓ فایل PDF آماده شد.";
+  }catch(e){
+    $("spMsg").textContent = (e && e.code==="declined") ? "ذخیره لغو شد." : "خطا در ساخت PDF: " + ((e && e.message) || "نامشخص");
+  }
+}
+const HDR = ["کتاب","شماره نکته","متن نکته","تاریخ"];
+async function saveXlsx(aoa, name){
+  if(!window.XLSX){ $("xlMsg").textContent = "کتابخانه اکسل بارگذاری نشد؛ اینترنت را چک کن و صفحه را رفرش کن."; return; }
+  let D = null; try{ D = window.claude ? await claude.use("downloads") : null; }catch(e){}
+  if(!D){ $("xlMsg").textContent = "ذخیره فایل در این نمایش ممکن نیست؛ لینک اپ را در Chrome باز کن."; return; }
+  try{
+    const ws = XLSX.utils.aoa_to_sheet(aoa); ws["!cols"] = [{wch:28},{wch:12},{wch:80},{wch:14}];
+    const wb = XLSX.utils.book_new(); wb.Workbook = {Views:[{RTL:true}]}; XLSX.utils.book_append_sheet(wb, ws, "Sheet1");
+    const buf = XLSX.write(wb, {bookType:"xlsx", type:"array"});
+    await D.save({filename:name, data:new Blob([buf], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})});
+    $("xlMsg").textContent = "✓ فایل اکسل آماده شد.";
+  }catch(e){ $("xlMsg").textContent = (e && e.code==="declined") ? "ذخیره لغو شد." : "خطا: " + ((e && e.message) || "نامشخص"); }
+}
+function exportXlsx(){
+  const b = $("revSel").value;
+  const items = rows.filter(r=>r.book===b).sort((x,y)=>x.n-y.n);
+  if(!b || !items.length){ $("xlMsg").textContent = "نکته‌ای برای خروجی نیست."; return; }
+  saveXlsx([HDR, ...items.map(r=>[r.book, r.n, r.text, r.date||""])], b.replace(/[\\/:*?"<>|]/g,"-") + ".xlsx");
+}
+function exportTemplate(){ saveXlsx([HDR, ["نام کتاب",1,"متن نکته اول",""], ["نام کتاب",2,"متن نکته دوم",""]], "قالب-نکات-کتاب.xlsx"); }
+let pend = null;
+$("xlIn").onchange = async () => {
+  const f = $("xlIn").files[0]; if(!f) return;
+  try{
+    if(!window.XLSX) throw new Error("کتابخانه اکسل بارگذاری نشد");
+    const wb = XLSX.read(await f.arrayBuffer(), {type:"array"});
+    const aoa = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {header:1, defval:""});
+    const list = aoa.map((r,i)=>({i, book:String(r[0]||"").trim(), n:parseInt(r[1],10)||0, text:String(r[2]||"").trim(), date:String(r[3]||"").trim()})).filter(o=>o.book && o.text && o.book!==HDR[0]);
+    if(!list.length){ pend=null; $("impBox").classList.add("hide"); $("xlMsg").textContent = "نکته‌ای در فایل پیدا نشد. ستون‌ها باید این ترتیب را داشته باشند: کتاب، شماره نکته، متن نکته، تاریخ."; return; }
+    pend = list;
+    const bs = [...new Set(list.map(o=>o.book))];
+    $("impBox").innerHTML = `<div class="msg">${list.length} نکته از ${bs.length} کتاب پیدا شد:<br>${bs.map(x=>"• "+esc(x)+(books().includes(x)?" (موجود؛ به ادامه شماره‌های فعلی اضافه می‌شود)":"")).join("<br>")}</div><div class="row"><button class="btn" id="impOk">افزودن به اپ و شیت</button><button class="btn alt" id="impNo">انصراف</button></div>`;
+    $("impBox").classList.remove("hide"); $("xlMsg").textContent = "";
+    $("impOk").onclick = doImport; $("impNo").onclick = () => { pend=null; $("impBox").classList.add("hide"); };
+  }catch(e){ $("xlMsg").textContent = "خواندن فایل ناموفق بود: " + ((e && e.message) || "نامشخص"); }
+  $("xlIn").value = "";
+};
+async function doImport(){
+  if(!pend || !mcp){ $("xlMsg").textContent = "اتصال به شیت فعال نیست."; return; }
+  $("impOk").disabled = true; $("xlMsg").textContent = "در حال افزودن…";
+  try{
+    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:G"}, {cache:{refresh:true}});
+    const vals = (res.payload && res.payload.values) || [];
+    const last = {}; vals.forEach(v=>{ const b = String(v[0]||"").trim(); last[b] = Math.max(last[b]||0, parseInt(v[1],10)||0); });
+    const today = new Date().toLocaleDateString("fa-IR");
+    const out = [];
+    [...new Set(pend.map(o=>o.book))].forEach(b => {
+      pend.filter(o=>o.book===b).sort((x,y)=>x.n-y.n||x.i-y.i).forEach(o => { last[b] = (last[b]||0)+1; out.push([b, last[b], o.text, o.date||today, "", "", ""]); });
+    });
+    await mcp.callTool(SRV, "append_values", {spreadsheetId:SID, range:"Sheet1!A1", values:out});
+    rows = vals.filter(v=>v[0] && v[2]).map(mapRow).concat(out.map(v=>({book:v[0], n:v[1], text:v[2], date:v[3], img:"", imp:false, title:""})));
+    cacheSave(); pend = null; $("impBox").classList.add("hide");
+    $("xlMsg").textContent = `✓ ${out.length} نکته به اپ و شیت اضافه شد.`;
+    fillSelects($("bookSel").value, out[0][0]);
+  }catch(e){
+    $("xlMsg").textContent = errText(e) + " (شیت را چک کن؛ ممکن است بخشی ثبت شده باشد.)";
+    if($("impOk")) $("impOk").disabled = false;
+  }
+}
+$("xlOut").onclick = exportXlsx; $("xlTpl").onclick = exportTemplate;
+let bkSel = null, bkMode = null;
+function renderBooks(){
+  const L = $("bkList"), bs = books();
+  if(!bs.length){ L.innerHTML = '<div class="msg">هنوز کتابی ثبت نشده است.</div>'; return; }
+  L.innerHTML = bs.map((b,i)=>{
+    const c = rows.filter(r=>r.book===b).length;
+    let extra = "";
+    if(bkSel===b && bkMode==="ren") extra = `<input id="bkNew" value="${esc(b)}" style="margin-top:8px"><div class="acts"><button class="btn" data-bk="${i}" data-act="rensave">ذخیره نام</button><button class="btn alt" data-bk="${i}" data-act="cancel">انصراف</button></div>`;
+    else if(bkSel===b && bkMode==="del") extra = `<div class="msg err" style="margin-top:8px">⚠️ مطمئنی می‌خواهی کتاب «${esc(b)}» و همه‌ی ${c} نکته‌ی آن را برای همیشه حذف کنی؟ این کار از گوگل شیت هم پاکش می‌کند و برگشت‌پذیر نیست.</div><div class="acts"><button class="btn rec" data-bk="${i}" data-act="delyes">بله، حذف کن</button><button class="btn alt" data-bk="${i}" data-act="cancel">نه، انصراف</button></div>`;
+    else extra = `<div class="acts"><button class="btn alt" data-bk="${i}" data-act="ren">✏️ تغییر نام</button><button class="btn alt" data-bk="${i}" data-act="del">🗑 حذف</button></div>`;
+    return `<div class="note" style="cursor:default"><div class="num">${c}</div><div class="body"><b>${esc(b)}</b><small>${c} نکته</small>${extra}</div></div>`;
+  }).join("");
+}
+$("bkList").addEventListener("click", ev => {
+  const bt = ev.target.closest("[data-act]"); if(!bt) return;
+  const b = books()[parseInt(bt.dataset.bk,10)]; if(b===undefined) return;
+  const a = bt.dataset.act;
+  if(a==="ren"){ bkSel=b; bkMode="ren"; renderBooks(); const i=$("bkNew"); if(i) i.focus(); }
+  else if(a==="del"){ bkSel=b; bkMode="del"; renderBooks(); }
+  else if(a==="cancel"){ bkSel=null; bkMode=null; renderBooks(); }
+  else if(a==="rensave") renameBook(b, ($("bkNew").value||"").trim());
+  else if(a==="delyes") deleteBook(b);
+});
+async function renameBook(old, nn){
+  if(!nn){ $("bkMsg").textContent = "نام کتاب نمی‌تواند خالی باشد."; return; }
+  if(nn===old){ bkSel=null; bkMode=null; renderBooks(); return; }
+  if(books().includes(nn)){ $("bkMsg").textContent = "کتابی با این نام از قبل وجود دارد."; return; }
+  if(!mcp){ $("bkMsg").textContent = "اتصال به شیت فعال نیست."; return; }
+  $("bkMsg").textContent = "در حال تغییر نام…";
+  try{
+    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:G"}, {cache:{refresh:true}});
+    const vals = (res.payload && res.payload.values) || [];
+    if(vals.length){
+      await mcp.callTool(SRV, "update_values", {spreadsheetId:SID, range:`Sheet1!A2:A${vals.length+1}`, values:vals.map(v=>[String(v[0]||"").trim()===old ? nn : (v[0]||"")])});
+    }
+    rows.forEach(r=>{ if(r.book===old) r.book = nn; }); cacheSave();
+    const ka = $("bookSel").value===old ? nn : $("bookSel").value, kb = $("revSel").value===old ? nn : $("revSel").value;
+    bkSel=null; bkMode=null; fillSelects(ka, kb);
+    $("bkMsg").textContent = `✓ نام کتاب به «${nn}» تغییر کرد.`;
+  }catch(e){ $("bkMsg").textContent = errText(e) + " (شیت را چک کن؛ «به‌روزرسانی» در تب بازخوانی وضعیت را دوباره می‌خواند.)"; }
+}
+async function deleteBook(book){
+  if(!mcp){ $("bkMsg").textContent = "اتصال به شیت فعال نیست."; return; }
+  $("bkMsg").textContent = "در حال حذف…";
+  try{
+    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:G"}, {cache:{refresh:true}});
+    const vals = ((res.payload && res.payload.values) || []).map(v=>[String(v[0]||"").trim(), parseInt(v[1],10)||0, v[2]||"", v[3]||"", v[4]||"", v[5]||"", v[6]||""]);
+    const keep = vals.filter(v=>v[0]!==book && (v[0]||v[2]));
+    const imgs = vals.filter(v=>v[0]===book).flatMap(v=>ids(v[4]));
+    if(keep.length) await mcp.callTool(SRV, "update_values", {spreadsheetId:SID, range:`Sheet1!A2:G${keep.length+1}`, values:keep});
+    await mcp.callTool(SRV, "batch_clear_values", {spreadsheetId:SID, ranges:[`Sheet1!A${keep.length+2}:G${vals.length+1}`]});
+    rows = rows.filter(r=>r.book!==book); cacheSave();
+    if(imgs.length){ try{ const A = await claude.use("assets"); if(A) for(const id of imgs){ try{ await A.delete(id); }catch(e){} } }catch(e){} }
+    bkSel=null; bkMode=null; fillSelects($("bookSel").value===book?"":$("bookSel").value, $("revSel").value===book?"":$("revSel").value);
+    $("bkMsg").textContent = `✓ کتاب «${book}» حذف شد.`;
+  }catch(e){ $("bkMsg").textContent = errText(e) + " (شیت را چک کن؛ ممکن است بخشی حذف شده باشد.)"; }
+}
+async function onEditPick(inp){
+  const fs = [...inp.files]; inp.value = ""; if(!fs.length) return;
+  try{
+    keepDraft();
+    for(const f of fs){ if((editKeep?editKeep.length:0)+editNew.length >= 10){ $("spMsg").textContent = "حداکثر ۱۰ تصویر برای هر نکته."; break; } const bl = await compress(f); editNew.push({blob:bl, url:URL.createObjectURL(bl)}); }
+    renderList();
+  }catch(e){ $("spMsg").textContent = e.message; }
+}
+$("imgEdit").onchange = () => onEditPick($("imgEdit")); $("imgEditCam").onchange = () => onEditPick($("imgEditCam"));
+function pdfOpen(){
+  const c = pdfCfg();
+  $("pdHead").value = c.head; $("pdTitle").value = c.title; $("pdBody").value = c.body; $("pdThumb").value = String(c.thumb); $("pdEmbed").checked = !!c.embed;
+  $("pdfSet").classList.toggle("hide");
+}
+function clampN(v, lo, hi, d){ v = parseFloat(v); if(!isFinite(v)) return d; return Math.min(hi, Math.max(lo, v)); }
+$("prt").onclick = pdfOpen;
+$("pdNo").onclick = () => $("pdfSet").classList.add("hide");
+$("pdGo").onclick = () => {
+  const c = { head:clampN($("pdHead").value,12,60,PDF_DEF.head), title:clampN($("pdTitle").value,8,40,PDF_DEF.title), body:clampN($("pdBody").value,8,40,PDF_DEF.body), thumb:parseInt($("pdThumb").value,10)||180, embed:$("pdEmbed").checked };
+  try{ localStorage.setItem("bn_pdf", JSON.stringify(c)); }catch(e){}
+  $("pdHead").value = c.head; $("pdTitle").value = c.title; $("pdBody").value = c.body;
+  exportPdf(c);
+};
+$("toTop").onclick = () => {
+  try{ document.querySelector("h1").scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
+  try{ window.scrollTo({top:0, behavior:"smooth"}); }catch(e){}
+  document.documentElement.scrollTop = 0; document.body.scrollTop = 0;
+};
+// بازیابی کتاب از PDF
+let rsData = null;
+function dataUrlToBlob(u){ const p = u.split(","), mime = (/data:([^;]+)/.exec(p[0])||[])[1] || "image/jpeg", bin = atob(p[1]), a = new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i] = bin.charCodeAt(i); return new Blob([a], {type:mime}); }
+async function readRestorePdf(file){
+  const u8 = new Uint8Array(await file.arrayBuffer()), txt = new TextDecoder("latin1").decode(u8);
+  const B = "\n%%BKNOTES-V1-BEGIN\n", E = "\n%%BKNOTES-V1-END\n";
+  const i = txt.lastIndexOf(B); if(i<0) return null;
+  const j = txt.indexOf(E, i); if(j<0) return null;
+  return JSON.parse(new TextDecoder("utf-8").decode(u8.subarray(i+B.length, j)));
+}
+$("rsIn").onchange = async () => {
+  const f = $("rsIn").files[0]; if(!f) return;
+  $("rsMsg").textContent = "در حال خواندن فایل…"; $("rsBox").classList.add("hide"); rsData = null;
+  try{
+    const d = await readRestorePdf(f);
+    if(!d || d.app!=="book-notes" || !Array.isArray(d.notes) || !d.notes.length){ $("rsMsg").textContent = "داده‌ی بازیابی در این PDF پیدا نشد. فقط PDFهایی قابل بازیابی‌اند که با گزینه‌ی «ذخیره‌ی داده‌ی بازیابی» از همین نسخه‌ی اپ ساخته شده باشند؛ PDFهای قدیمی‌تر فقط تصویر صفحه‌اند."; $("rsIn").value=""; return; }
+    rsData = d;
+    const ni = d.notes.reduce((a,x)=>a+(x.imgs?x.imgs.length:0),0);
+    $("rsBox").innerHTML = `<div class="msg">کتاب «${esc(d.book)}» با ${d.notes.length} نکته${ni?" و "+ni+" تصویر":""} پیدا شد.${books().includes(d.book)?" <span class=\"err\">این نام از قبل در اپ هست؛ نام دیگری بده یا اول کتاب فعلی را حذف کن.</span>":""}</div><label>نام کتاب بعد از بازیابی</label><input id="rsName" value="${esc(d.book)}"><div class="row"><button class="btn" id="rsOk">بازگردانی کتاب</button><button class="btn alt" id="rsNo">انصراف</button></div>`;
+    $("rsBox").classList.remove("hide"); $("rsMsg").textContent = "";
+    $("rsOk").onclick = doRestore; $("rsNo").onclick = () => { rsData=null; $("rsBox").classList.add("hide"); };
+  }catch(e){ $("rsMsg").textContent = "خواندن فایل ناموفق بود: " + ((e && e.message) || "نامشخص"); }
+  $("rsIn").value = "";
+};
+async function doRestore(){
+  const d = rsData, name = ($("rsName").value||"").trim();
+  if(!d) return;
+  if(!name){ $("rsMsg").textContent = "نام کتاب نمی‌تواند خالی باشد."; return; }
+  if(books().includes(name)){ $("rsMsg").textContent = "کتابی با این نام از قبل وجود دارد؛ نام دیگری بده."; return; }
+  if(!mcp){ $("rsMsg").textContent = "اتصال به شیت فعال نیست."; return; }
+  $("rsOk").disabled = true;
+  try{
+    const total = d.notes.reduce((a,x)=>a+(x.imgs?x.imgs.length:0),0); let A = null, done = 0;
+    if(total){ A = await claude.use("assets"); if(!A){ $("rsMsg").textContent = "ذخیره تصویر در این نمایش ممکن نیست؛ لینک اپ را در Chrome باز کن."; $("rsOk").disabled = false; return; } }
+    const out = [], notes = d.notes.slice().sort((x,y)=>(x.n||0)-(y.n||0));
+    for(let k=0;k<notes.length;k++){
+      const o = notes[k], idl = [];
+      for(const u of (o.imgs||[])){ done++; $("rsMsg").textContent = `در حال بازیابی تصاویر (${done} از ${total})…`; idl.push((await A.upload(dataUrlToBlob(u))).id); }
+      out.push([name, k+1, String(o.text||""), String(o.date||""), idl.join(","), o.imp ? "1" : "", String(o.title||"")]);
+    }
+    $("rsMsg").textContent = "در حال ثبت در شیت…";
+    await mcp.callTool(SRV, "append_values", {spreadsheetId:SID, range:"Sheet1!A1", values:out});
+    rows = rows.concat(out.map(v=>({book:v[0], n:v[1], text:v[2], date:v[3], img:v[4], imp:v[5]==="1", title:v[6]})));
+    cacheSave(); rsData = null; $("rsBox").classList.add("hide");
+    fillSelects($("bookSel").value, $("revSel").value);
+    $("rsMsg").textContent = `✓ کتاب «${name}» با ${out.length} نکته برگشت.`;
+  }catch(e){
+    $("rsMsg").textContent = errText(e) + " (شیت را چک کن؛ ممکن است بخشی ثبت شده باشد.)";
+    if($("rsOk")) $("rsOk").disabled = false;
+  }
+}
+
+$("speak").onclick = speak;
+const onSrch = () => { resetEditImg(); addKey=null; selKey=null; editKey=null; stopSpeak(); $("spMsg").textContent=""; renderList(); };
+$("srch").oninput = onSrch; $("srchAll").onchange = onSrch;
+$("impOnly").onchange = () => { selKey=null; editKey=null; stopSpeak(); $("spMsg").textContent=""; renderList(); };
+if(TTS && TTS.onvoiceschanged !== undefined) TTS.onvoiceschanged = () => {};
+
+cacheLoad(); fillSelects();
+function openCfg(){ $("cfgUrl").value = localStorage.getItem("bn_url")||""; $("cfgKey").value = localStorage.getItem("bn_key")||""; $("cfgMsg").textContent = ""; $("cfgCard").classList.remove("hide"); }
+$("cfgBtn").onclick = () => { if($("cfgCard").classList.contains("hide")) openCfg(); else $("cfgCard").classList.add("hide"); };
+$("cfgClose").onclick = () => $("cfgCard").classList.add("hide");
+$("cfgSave").onclick = async () => {
+  const u = $("cfgUrl").value.trim(), k = $("cfgKey").value.trim();
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(u)){ $("cfgMsg").textContent = "آدرس باید با https://script.google.com/macros/s/ شروع شود و به /exec ختم شود."; return; }
+  if(!k){ $("cfgMsg").textContent = "کلید را وارد کن."; return; }
+  try{ localStorage.setItem("bn_url", u); localStorage.setItem("bn_key", k); }catch(e){}
+  $("cfgMsg").textContent = "در حال تست اتصال…";
+  try{ await bnApi("ping"); $("cfgMsg").textContent = "✓ اتصال برقرار شد."; $("cfgCard").classList.add("hide"); load(); }
+  catch(e){ $("cfgMsg").textContent = errText(e); }
+};
+(async () => {
+  try{ mcp = await claude.use("mcp"); }catch(e){ mcp = null; }
+  if(!cfgOk()){ setStatus("ابتدا اتصال به گوگل شیت را تنظیم کن.", true); openCfg(); } else load();
+})();
+if("serviceWorker" in navigator){ window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(()=>{}); }); }
+</script>
+</body>
+</html>
