@@ -36,8 +36,8 @@ textarea{min-height:130px;resize:vertical}
 .note small{display:block;color:var(--mu)}
 .msg{font-size:14px;padding:8px 0;color:var(--mu)}
 .err{color:#c0392b}
-.ov{position:fixed;inset:0;z-index:50;background:#000;display:flex;align-items:center;justify-content:center}.ov img{max-width:100%;max-height:100%;object-fit:contain}.ov button{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:22px;cursor:pointer}.imgbtn{border:0;background:none;font-size:20px;cursor:pointer;padding:0 6px;vertical-align:middle}.note{cursor:pointer}.note.sel{background:rgba(180,86,31,.08)}.note .body{flex:1;white-space:pre-wrap;overflow-wrap:anywhere}.acts{display:flex;gap:8px;margin-top:8px}.acts .btn{padding:8px;font-size:14px}#pa{display:none}@media print{body>*:not(#pa){display:none!important}#pa{display:block!important;padding:16px;color:#000;background:#fff}#pa h2{font-size:22px;margin:0 0 12px}#pa .pn{padding:8px 0;border-bottom:1px solid #ccc;page-break-inside:avoid}#pa .pn b{margin-left:6px}#pa img{display:block;max-width:60%;margin-top:6px}}.hide{display:none}
-mark{background:#ffd54f;color:#000;border-radius:3px;padding:0 2px}.imgx{position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:13px;padding:0}.ov button.nv{top:50%;transform:translateY(-50%);width:44px;height:44px}.ov #ovp{left:auto;right:12px}.ov #ovn{left:12px}.ov #ovc{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);left:0;right:0;text-align:center;color:#fff}
+.ov{position:fixed;inset:0;z-index:50;background:#000;display:flex;align-items:center;justify-content:center}.ov img{max-width:100%;max-height:100%;object-fit:contain}.ov button{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:22px;cursor:pointer}.imgbtn{border:0;background:none;font-size:20px;cursor:pointer;padding:0 6px;vertical-align:middle}.note{cursor:pointer}.note.sel{background:rgba(180,86,31,.08)}.note .body{flex:1;white-space:pre-wrap;overflow-wrap:anywhere}.acts{display:flex;gap:8px;margin-top:8px}.acts .btn{padding:8px;font-size:14px}#pa{display:none}@media print{body>*:not(#pa){display:none!important}#pa{display:block!important;padding:16px;color:#000;background:#fff}#pa h2{font-size:22px;margin:0 0 12px}#pa .pn{padding:8px 0;border-bottom:1px solid #ccc;page-break-inside:avoid}#pa .pn b{margin-left:6px}#pa img{display:block;max-width:60%;margin-top:6px}}.toast{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:40;background:#2b2620;color:#fff;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.35)}.hide{display:none}
+mark{background:#ffd54f;color:#000;border-radius:3px;padding:0 2px}.imgx{position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:13px;padding:0}.ov button.nv{top:50%;transform:translateY(-50%);width:44px;height:44px}.ov #ovp{left:auto;right:12px}.ov #ovn{left:12px}.ov #ovmsg{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);color:#fff;text-align:center;font-size:16px;padding:0 20px}.ov #ovc{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);left:0;right:0;text-align:center;color:#fff}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
@@ -58,7 +58,7 @@ mark{background:#ffd54f;color:#000;border-radius:3px;padding:0 2px}.imgx{positio
 <input id="cfgKey" dir="ltr" placeholder="کلید ساخته‌شده توسط setup">
 <div class="row"><button class="btn" id="cfgSave">ذخیره و تست اتصال</button><button class="btn alt" id="cfgClose">بستن</button></div>
 <div id="cfgMsg" class="msg"></div>
-<div class="msg">نکته‌بین نسخه‌ی 1.0.0</div>
+<div class="msg">نکته‌بین نسخه‌ی 1.0.1</div>
 </div>
 <div id="status" class="msg">در حال اتصال به گوگل شیت…</div>
 
@@ -131,10 +131,11 @@ mark{background:#ffd54f;color:#000;border-radius:3px;padding:0 2px}.imgx{positio
 <div class="row" style="margin-bottom:16px"><button class="btn alt" id="toTop">⬆ رفتن به بالای صفحه</button></div>
 </section>
 </main>
+<div id="undoBar" class="toast hide"><span style="flex:1">نکته حذف شد</span><button id="undoBtn" class="btn" style="flex:none;padding:8px 14px">↩ بازگردانی (<span id="undoSec">7</span>)</button></div>
 <input type="file" id="imgEdit" accept="image/*" multiple style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
 <input type="file" id="imgEditCam" accept="image/*" capture="environment" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
 <div id="pa"></div>
-<div id="ov" class="ov hide"><button id="ovx" aria-label="بستن">✕</button><button id="ovp" class="nv" aria-label="قبلی">›</button><button id="ovn" class="nv" aria-label="بعدی">‹</button><span id="ovc"></span><img id="ovimg" alt=""></div>
+<div id="ov" class="ov hide"><button id="ovx" aria-label="بستن">✕</button><button id="ovp" class="nv" aria-label="قبلی">›</button><button id="ovn" class="nv" aria-label="بعدی">‹</button><span id="ovc"></span><div id="ovmsg" class="hide"></div><img id="ovimg" alt=""></div>
 
 <script>
 const SID = "";
@@ -224,7 +225,7 @@ function updateNext(){
   const b = curBook();
   $("nextNum").textContent = b ? `شماره نکته بعدی: ${lastNum(b)+1}` : "";
 }
-let addKey = null, selKey = null, editKey = null, editKeep = null, editNew = [], editDraft = null;
+let delKey = null, addKey = null, selKey = null, editKey = null, editKeep = null, editNew = [], editDraft = null;
 function resetEditImg(){ editNew.forEach(o=>{ try{ URL.revokeObjectURL(o.url); }catch(e){} }); editNew=[]; editKeep=null; editDraft=null; }
 function keepDraft(){ if(editKey && $("editTxt")) editDraft = {t:$("editTxt").value, ttl:$("editTtl").value}; }
 const nrm = x => String(x||"").replace(/ي/g,"ی").replace(/ك/g,"ک").toLowerCase();
@@ -245,7 +246,7 @@ function renderList(){
   const items = vis(b);
   if(!items.length){ L.innerHTML = '<div class="msg">' + (qry() ? "نتیجه‌ای پیدا نشد." : (($("impOnly")&&$("impOnly").checked) ? "نکته مهمی ثبت نشده است." : "نکته‌ای ثبت نشده است.")) + '</div>'; return; }
   L.innerHTML = (qry() ? `<div class="msg">${items.length} نتیجه</div>` : "") + items.map(r=>{
-    const k = r.book+"|"+r.n, sel = selKey === k, ed = editKey === k, ad = addKey === k;
+    const k = r.book+"|"+r.n, sel = selKey === k, ed = editKey === k, ad = addKey === k, dl = delKey === k;
     let inner = (r.imp?"⭐ ":"") + (r.title?`<b>${hl(r.title)}</b><br>`:"") + hl(r.text);
     if(ed){
       const lb = 'class="btn alt" style="text-align:center;padding:8px;font-size:14px"';
@@ -257,8 +258,9 @@ function renderList(){
     let extra = "";
     if(ed) extra = `<div class="acts"><button class="btn" data-act="saveEdit">ذخیره تغییر</button><button class="btn alt" data-act="cancel">انصراف</button></div>`;
     else if(ad) extra = `<div style="margin-top:10px;border-top:1px dashed var(--bd);padding-top:8px"><div class="msg">نکته‌ی جدید بعد از نکته‌ی ${r.n} قرار می‌گیرد (می‌شود شماره‌ی ${r.n+1} و نکات بعدی یکی جلو می‌روند)</div><input id="addTtl" placeholder="موضوع (اختیاری)" style="margin-bottom:6px"><textarea id="addTxt" style="min-height:90px" placeholder="متن نکته"></textarea><label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="addImp" style="width:auto"> ⭐ مهم</label><div class="acts"><button class="btn" data-act="addsave">ثبت نکته</button><button class="btn alt" data-act="addcancel">انصراف</button></div></div>`;
+    else if(dl) extra = `<div class="msg err" style="margin-top:8px">⚠️ مطمئنی می‌خوای نکته‌ی ${r.n} حذف بشه؟</div><div class="acts"><button class="btn rec" data-act="delyes">بله، حذف کن</button><button class="btn alt" data-act="delno">نه، انصراف</button></div>`;
     else if(sel) extra = `<div class="acts"><button class="btn" data-act="edit">✏️ اصلاح</button><button class="btn alt" data-act="imp">${r.imp?"☆ برداشتن مهم":"⭐ مهم"}</button><button class="btn rec" data-act="del">🗑 حذف</button><button class="btn alt" data-act="cancel">انصراف</button></div><div class="acts" style="align-items:center"><button class="btn alt" data-act="addafter" title="افزودن نکته‌ی جدید بعد از این نکته" style="flex:none;width:40px;height:40px;border-radius:50%;padding:0;font-size:22px;line-height:1">＋</button><span class="msg" style="padding:0">نکته‌ی جدید بعد از این</span></div>`;
-    return `<div class="note${sel||ed||ad?" sel":""}" data-n="${r.n}" data-b="${esc(r.book)}"><div class="num">${r.n}</div><div class="body">${inner}<small>${($("srchAll")&&$("srchAll").checked&&qry())?esc(r.book)+" · ":""}${esc(r.date||"")}${r.img?` <button class="imgbtn" data-act="img" title="نمایش تصویر">🖼${ids(r.img).length>1?" "+ids(r.img).length:""}</button>`:""}</small>${extra}</div></div>`;
+    return `<div class="note${sel||ed||ad||dl?" sel":""}" data-n="${r.n}" data-b="${esc(r.book)}"><div class="num">${r.n}</div><div class="body">${inner}<small>${($("srchAll")&&$("srchAll").checked&&qry())?esc(r.book)+" · ":""}${esc(r.date||"")}${r.img?` <button class="imgbtn" data-act="img" title="نمایش تصویر">🖼${ids(r.img).length>1?" "+ids(r.img).length:""}</button>`:""}</small>${(ed||ad)?"":`<button class="imgbtn" data-act="copy" title="کپی متن نکته" style="font-size:14px;color:var(--mu);padding:2px 0">📋 کپی</button>`}${extra}</div></div>`;
   }).join("");
   if(editKey){ const t=$("editTxt"); if(t){ t.focus(); } }
   if(addKey){ const t=$("addTxt"); if(t){ t.focus(); } }
@@ -270,9 +272,12 @@ $("list").addEventListener("click", ev => {
   const b = el.dataset.b || $("revSel").value, n = parseInt(el.dataset.n,10), k = b+"|"+n;
   if(act){
     const a = act.dataset.act;
-    if(a==="img"){ const r = rows.find(r=>r.book===b && r.n===n); const IL = r ? ids(r.img) : []; if(IL.length) Promise.all(IL.map(imgUrl)).then(openOv).catch(()=>{ $("spMsg").textContent = "بارگذاری تصویر ناموفق بود."; }); return; }
+    if(a==="img"){ const r = rows.find(r=>r.book===b && r.n===n); const IL = r ? ids(r.img) : []; if(IL.length) openOv(IL); return; }
     if(a==="imp"){ toggleImp(b, n); return; }
-    if(a==="del"){ delNote(b, n); return; }
+    if(a==="copy"){ const rc = rows.find(r=>r.book===b && r.n===n); if(rc){ copyText((rc.title ? rc.title + "\n" : "") + rc.text).then(ok => { act.textContent = ok ? "✓ کپی شد" : "✗ کپی نشد"; setTimeout(() => { act.textContent = "📋 کپی"; }, 1500); }); } return; }
+    if(a==="del"){ delKey = k; renderList(); return; }
+    if(a==="delno"){ delKey = null; renderList(); return; }
+    if(a==="delyes"){ delKey = null; softDelete(b, n); return; }
     if(a==="edit"){ resetEditImg(); const r0 = rows.find(r=>r.book===b && r.n===n); editKeep = r0 ? ids(r0.img) : []; editKey = k; renderList(); return; }
     if(a==="rmold"){ keepDraft(); const r1 = rows.find(r=>r.book===b && r.n===n); if(!editKeep) editKeep = ids(r1.img); editKeep.splice(parseInt(act.dataset.i,10),1); renderList(); return; }
     if(a==="rmnew"){ keepDraft(); const o = editNew.splice(parseInt(act.dataset.i,10),1)[0]; if(o){ try{ URL.revokeObjectURL(o.url); }catch(e){} } renderList(); return; }
@@ -280,14 +285,15 @@ $("list").addEventListener("click", ev => {
     if(a==="addafter"){ addKey = k; renderList(); return; }
     if(a==="addcancel"){ addKey = null; renderList(); return; }
     if(a==="addsave"){ addAfter(b, n); return; }
-    if(a==="cancel"){ resetEditImg(); selKey=null; editKey=null; addKey=null; renderList(); return; }
+    if(a==="cancel"){ resetEditImg(); selKey=null; editKey=null; addKey=null; delKey=null; renderList(); return; }
   }
   if(editKey || addKey) return;
+  delKey = null;
   selKey = (selKey === k) ? null : k; renderList();
 });
 
 let ovList = [], ovIdx = 0;
-function showOv(){ $("ovimg").src = ovList[ovIdx]; $("ovc").textContent = ovList.length>1 ? (ovIdx+1)+" / "+ovList.length : ""; $("ovp").classList.toggle("hide", ovList.length<2); $("ovn").classList.toggle("hide", ovList.length<2); }
+function showOv(){ const im = $("ovimg"), mg = $("ovmsg"); im.style.visibility = "hidden"; mg.textContent = "تلاش برای نمایش تصویر…"; mg.classList.remove("hide"); im.onload = () => { im.style.visibility = "visible"; mg.classList.add("hide"); }; im.onerror = () => { mg.textContent = "تصویر بارگذاری نشد."; }; const cur = ovIdx; imgUrl(ovList[cur]).then(u => { if(cur === ovIdx) im.src = u; }).catch(() => { mg.textContent = "تصویر بارگذاری نشد."; }); $("ovc").textContent = ovList.length>1 ? (ovIdx+1)+" / "+ovList.length : ""; $("ovp").classList.toggle("hide", ovList.length<2); $("ovn").classList.toggle("hide", ovList.length<2); }
 function openOv(IL){ ovList=IL; ovIdx=0; showOv(); $("ov").classList.remove("hide"); }
 function stepOv(d){ if(ovList.length<2) return; ovIdx=(ovIdx+d+ovList.length)%ovList.length; showOv(); }
 function closeOv(){ $("ov").classList.add("hide"); $("ovimg").removeAttribute("src"); ovList=[]; }
@@ -298,6 +304,69 @@ $("ov").addEventListener("touchstart", e => { tx0 = e.touches[0].clientX; }, {pa
 $("ov").addEventListener("touchend", e => { if(tx0===null) return; const dx = e.changedTouches[0].clientX - tx0; tx0 = null; if(Math.abs(dx) > 60){ e.preventDefault(); stepOv(dx<0 ? 1 : -1); } });
 document.addEventListener("keydown", e => { if(e.key==="Escape") closeOv(); if(e.key==="ArrowRight") stepOv(-1); if(e.key==="ArrowLeft") stepOv(1); });
 
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); return true; }catch(e){}
+  try{ const ta = document.createElement("textarea"); ta.value = t; ta.style.cssText = "position:fixed;opacity:0;top:0"; document.body.appendChild(ta); ta.focus(); ta.select(); const ok = document.execCommand("copy"); ta.remove(); return ok; }catch(e){ return false; }
+}
+// حذف با امکان بازگشت ۷ ثانیه‌ای
+let dp = null, committing = null, rawMcp = null;
+function hideUndo(){ $("undoBar").classList.add("hide"); }
+function showUndo(){
+  $("undoBar").classList.remove("hide");
+  const upd = () => { if(!dp) return; $("undoSec").textContent = Math.max(0, Math.ceil((dp.until - Date.now())/1000)); };
+  upd(); dp.iv = setInterval(upd, 250); dp.t = setTimeout(() => { flushDel(); }, 7000);
+}
+async function softDelete(book, n){
+  await flushDel();
+  const r = rows.find(x=>x.book===book && x.n===n); if(!r) return;
+  if(typeof stopSpeak==="function") stopSpeak();
+  rows = rows.filter(x=>x!==r);
+  rows.forEach(x=>{ if(x.book===book && x.n>n) x.n--; });
+  cacheSave(); selKey=null; editKey=null; addKey=null; delKey=null; resetEditImg();
+  $("spMsg").textContent = "";
+  fillSelects($("bookSel").value, $("revSel").value);
+  dp = {book, n, r, until: Date.now()+7000, t:null, iv:null};
+  showUndo();
+}
+function undoDel(){
+  if(!dp) return;
+  const p = dp; dp = null; clearTimeout(p.t); clearInterval(p.iv); hideUndo();
+  rows.forEach(x=>{ if(x.book===p.book && x.n>=p.n) x.n++; });
+  rows.push(p.r); cacheSave();
+  fillSelects($("bookSel").value, p.book);
+  $("spMsg").textContent = "↩ نکته برگردانده شد.";
+}
+async function flushDel(){
+  if(committing) return committing;
+  if(!dp) return;
+  const p = dp; dp = null; clearTimeout(p.t); clearInterval(p.iv); hideUndo();
+  committing = commitDel(p).finally(() => { committing = null; });
+  return committing;
+}
+async function commitDel(p){
+  $("spMsg").textContent = "در حال حذف از شیت…";
+  try{
+    const res = await rawMcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:G"}, {cache:{refresh:true}});
+    const vals = ((res.payload && res.payload.values) || []).map(v=>[String(v[0]||"").trim(), parseInt(v[1],10)||0, String(v[2]||""), v[3]||"", v[4]?String(v[4]).trim():"", String(v[5]||"").trim(), String(v[6]||"").trim()]);
+    const idx = vals.findIndex(v=>v[0]===p.book && v[1]===p.n);
+    if(idx<0){ $("spMsg").textContent = "این نکته قبلاً از شیت حذف شده بود."; return; }
+    const oldImgs = ids(vals[idx][4]);
+    vals.splice(idx,1);
+    const same = vals.map((v,i)=>({v,i})).filter(o=>o.v[0]===p.book).sort((x,y)=>x.v[1]-y.v[1]||x.i-y.i);
+    same.forEach((o,k)=>{ o.v[1]=k+1; });
+    const total = vals.length;
+    if(total>0) await rawMcp.callTool(SRV, "update_values", {spreadsheetId:SID, range:`Sheet1!A2:G${total+1}`, values:vals});
+    await rawMcp.callTool(SRV, "batch_clear_values", {spreadsheetId:SID, ranges:[`Sheet1!A${total+2}:G${total+2}`]});
+    if(oldImgs.length){ try{ const A = await claude.use("assets"); if(A) for(const id of oldImgs){ try{ await A.delete(id); }catch(e){} } }catch(e){} }
+    $("spMsg").textContent = "✓ نکته حذف شد و شماره‌ها در شیت هم مرتب شد.";
+  }catch(e){
+    $("spMsg").textContent = errText(e) + " (لیست دوباره از شیت خوانده می‌شود.)";
+    setTimeout(() => { load(); }, 50);
+  }
+}
+$("undoBtn").onclick = undoDel;
+document.addEventListener("visibilitychange", () => { if(document.hidden) flushDel(); });
+window.addEventListener("pagehide", () => { flushDel(); });
 function scrollBottom(){
   setTimeout(() => {
     try{ $("toTop").scrollIntoView({block:"end"}); }catch(e){}
@@ -851,6 +920,7 @@ $("cfgSave").onclick = async () => {
 };
 (async () => {
   try{ mcp = await claude.use("mcp"); }catch(e){ mcp = null; }
+  if(mcp){ rawMcp = mcp; mcp = { callTool: async (...a) => { await flushDel(); return rawMcp.callTool(...a); } }; }
   if(!cfgOk()){ setStatus("ابتدا اتصال به گوگل شیت را تنظیم کن.", true); openCfg(); } else load();
 })();
 if("serviceWorker" in navigator){ window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(()=>{}); }); }
