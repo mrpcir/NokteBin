@@ -57,7 +57,19 @@ mark{background:#ffd54f;color:#000;border-radius:3px;padding:0 2px}.imgx{positio
 <input id="cfgKey" dir="ltr" placeholder="کلید ساخته‌شده توسط setup">
 <div class="row"><button class="btn" id="cfgSave">ذخیره و تست اتصال</button><button class="btn alt" id="cfgClose">بستن</button></div>
 <div id="cfgMsg" class="msg"></div>
-<div class="msg">نکته‌بین نسخه‌ی 1.0.2</div>
+<hr style="border:0;border-top:1px solid var(--bd);margin:14px 0">
+<b>بک‌آپ خودکار در Google Drive</b>
+<div class="msg">اسکریپت گوگل خودش طبق برنامه یک فایل بک‌آپ (همان قالب بک‌آپ اپ) در پوشه‌ی NokteBin-Backups در Drive می‌سازد، حتی وقتی اپ بسته است.</div>
+<label>هر چند وقت یک بار</label>
+<select id="abFreq"><option value="off">خاموش</option><option value="daily">هر روز</option><option value="weekly">هر هفته</option><option value="monthly">هر ماه</option></select>
+<div id="abWhen" class="msg"></div>
+<label>چند بک‌آپ آخر نگه داشته شود (قدیمی‌ترها به سطل زباله می‌روند)</label>
+<input type="number" id="abKeep" min="1" max="60">
+<label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="abImgs" style="width:auto"> تصاویر هم داخل بک‌آپ باشند (حجم فایل بیشتر می‌شود)</label>
+<div class="row"><button class="btn" id="abSave">ذخیره‌ی تنظیمات بک‌آپ</button><button class="btn alt" id="abNow">همین الان بک‌آپ بگیر</button></div>
+<div id="abInfo" class="msg"></div>
+<div id="abList"></div>
+<div class="msg">نکته‌بین نسخه‌ی 1.1.0</div>
 </div>
 <div id="status" class="msg">در حال اتصال به گوگل شیت…</div>
 
@@ -771,10 +783,13 @@ let bkData = null;
 $("bkFile").onchange = async () => {
   const f = $("bkFile").files[0]; if(!f) return;
   bmsg("در حال خواندن فایل…"); $("bkpBox").classList.add("hide"); bkData = null;
-  try{
-    const d = JSON.parse(await f.text());
-    if(!d || d.app !== "book-notes-backup" || !Array.isArray(d.books) || !d.books.length) throw new Error("bad");
-    bkData = d;
+  try{ bkShowRestore(JSON.parse(await f.text())); }
+  catch(e){ bmsg("این فایل یک بک‌آپ معتبر نکته‌بین نیست.", true); }
+  $("bkFile").value = "";
+};
+function bkShowRestore(d){
+  if(!d || d.app !== "book-notes-backup" || !Array.isArray(d.books) || !d.books.length) throw new Error("bad");
+  bkData = d;
     const nn = d.books.reduce((a,b)=>a+b.notes.length,0), ni = d.books.reduce((a,b)=>a+b.notes.reduce((x,n)=>x+(n.imgs?n.imgs.length:0),0),0);
     const exist = d.books.map(b=>b.name).filter(n=>books().includes(n));
     let when = ""; try{ when = new Date(d.created).toLocaleString("fa-IR"); }catch(e){}
@@ -793,9 +808,7 @@ ${exist.length ? `<div class="msg err">این کتاب‌ها از قبل در �
       if(mode === "replace" && exist.length && stage === 0){ stage = 1; $("rsGo").textContent = "بله، جایگزین کن"; bmsg("⚠️ نکات و عکس‌های فعلی این کتاب‌ها پاک و با نسخه‌ی بک‌آپ جایگزین می‌شوند: " + exist.join("، ") + ". برای ادامه دوباره دکمه را بزن.", true); return; }
       runRestore(d, mode);
     };
-  }catch(e){ bmsg("این فایل یک بک‌آپ معتبر نکته‌بین نیست.", true); }
-  $("bkFile").value = "";
-};
+}
 async function runRestore(d, mode){
   if(!mcp){ bmsg("اتصال به شیت فعال نیست.", true); return; }
   $("rsGo").disabled = true;
@@ -843,6 +856,7 @@ async function runRestore(d, mode){
 $("bkBackup").onclick = bkOpenBackup;
 let bkSel = null, bkMode = null;
 function renderBooks(){
+  if(typeof dragClear === "function") dragClear();
   const L = $("bkList"), bs = books();
   if(!bs.length){ L.innerHTML = '<div class="msg">هنوز کتابی ثبت نشده است.</div>'; return; }
   L.innerHTML = bs.map((b,i)=>{
@@ -873,7 +887,7 @@ function applyOrder(names){
   rows = rows.map((r,i)=>({r,i})).sort((a,b)=> ((ix.has(a.r.book)?ix.get(a.r.book):9999) - (ix.has(b.r.book)?ix.get(b.r.book):9999)) || (a.i-b.i)).map(o=>o.r);
   cacheSave();
   fillSelects($("bookSel").value, $("revSel").value);
-  $("bkMsg").textContent = "در حال ذخیره‌ی ترتیب جدید…";
+  $("bkMsg").textContent = "ترتیب در همه‌ی لیست‌ها اعمال شد؛ در حال ذخیره‌ی آن در شیت…";
   scheduleOrderSave();
 }
 function moveBook(i, d){
@@ -908,33 +922,49 @@ async function persistOrder(names){
   }
 }
 async function flushAll(){ await flushDel(); await flushOrder(); }
-// کشیدن و رها کردن
+// کشیدن و رها کردن (بدون جابه‌جا کردن عنصرها وسط کشیدن، تا رویداد رها کردن هیچ‌وقت گم نشود)
 let drag = null;
+function dragClear(){
+  if(!drag) return;
+  drag.items.forEach(n => { n.style.transform = ""; n.style.transition = ""; n.style.zIndex = ""; n.style.position = ""; n.classList.remove("dragging"); });
+  drag = null;
+}
 $("bkList").addEventListener("pointerdown", ev => {
   const h = ev.target.closest(".dragh"); if(!h) return;
   const el = h.closest(".note"); if(!el) return;
-  drag = {el, id:ev.pointerId}; el.classList.add("dragging");
+  dragClear();
+  const items = [...$("bkList").querySelectorAll(".note")], sy = window.scrollY, idx = items.indexOf(el);
+  drag = {el, items, id:ev.pointerId, idx, to:idx, startY:ev.clientY, sy, rects:items.map(n => { const r = n.getBoundingClientRect(); return {top:r.top+sy, h:r.height}; })};
+  el.classList.add("dragging"); el.style.position = "relative"; el.style.zIndex = "5";
+  items.forEach(n => { if(n !== el) n.style.transition = "transform .12s"; });
   try{ h.setPointerCapture(ev.pointerId); }catch(e){}
   ev.preventDefault();
 });
-$("bkList").addEventListener("pointermove", ev => {
-  if(!drag) return; ev.preventDefault();
-  const y = ev.clientY;
-  if(y < 80) window.scrollBy(0, -14); else if(y > window.innerHeight - 80) window.scrollBy(0, 14);
-  const under = document.elementFromPoint(ev.clientX, ev.clientY);
-  const tgt = under && under.closest ? under.closest("#bkList .note") : null;
-  if(tgt && tgt !== drag.el){
-    const r = tgt.getBoundingClientRect();
-    tgt.parentNode.insertBefore(drag.el, ev.clientY < r.top + r.height/2 ? tgt : tgt.nextSibling);
-  }
-});
-function endDrag(){
-  if(!drag) return;
-  drag.el.classList.remove("dragging"); drag = null;
-  applyOrder([...$("bkList").querySelectorAll(".note")].map(n => n.dataset.book));
+document.addEventListener("pointermove", ev => {
+  if(!drag || ev.pointerId !== drag.id) return;
+  ev.preventDefault();
+  if(ev.clientY < 80) window.scrollBy(0, -14); else if(ev.clientY > window.innerHeight - 80) window.scrollBy(0, 14);
+  const dy = ev.clientY - drag.startY + (window.scrollY - drag.sy);
+  drag.el.style.transform = `translateY(${dy}px)`;
+  const me = drag.rects[drag.idx], mid = me.top + me.h/2 + dy;
+  let to = 0; drag.rects.forEach((r,j) => { if(j !== drag.idx && r.top + r.h/2 < mid) to++; });
+  drag.to = to;
+  drag.items.forEach((n,j) => {
+    if(j === drag.idx) return;
+    let sh = 0;
+    if(drag.idx < to && j > drag.idx && j <= to) sh = -me.h; else if(to < drag.idx && j >= to && j < drag.idx) sh = me.h;
+    n.style.transform = sh ? `translateY(${sh}px)` : "";
+  });
+}, {passive:false});
+function endDrag(ev){
+  if(!drag || (ev && ev.pointerId !== undefined && ev.pointerId !== drag.id)) return;
+  const names = drag.items.map(n => n.dataset.book), moved = drag.to !== drag.idx;
+  const m = names.splice(drag.idx, 1)[0]; names.splice(drag.to, 0, m);
+  dragClear();
+  if(moved) applyOrder(names); else renderBooks();
 }
-$("bkList").addEventListener("pointerup", endDrag);
-$("bkList").addEventListener("pointercancel", endDrag);
+document.addEventListener("pointerup", endDrag);
+document.addEventListener("pointercancel", endDrag);
 async function renameBook(old, nn){
   if(!nn){ $("bkMsg").textContent = "نام کتاب نمی‌تواند خالی باشد."; return; }
   if(nn===old){ bkSel=null; bkMode=null; renderBooks(); return; }
@@ -1060,7 +1090,7 @@ if(TTS && TTS.onvoiceschanged !== undefined) TTS.onvoiceschanged = () => {};
 
 cacheLoad(); fillSelects();
 function openCfg(){ $("cfgUrl").value = localStorage.getItem("bn_url")||""; $("cfgKey").value = localStorage.getItem("bn_key")||""; $("cfgMsg").textContent = ""; $("cfgCard").classList.remove("hide"); }
-$("cfgBtn").onclick = () => { if($("cfgCard").classList.contains("hide")) openCfg(); else $("cfgCard").classList.add("hide"); };
+$("cfgBtn").onclick = () => { if($("cfgCard").classList.contains("hide")){ openCfg(); abLoad(); } else $("cfgCard").classList.add("hide"); };
 $("cfgClose").onclick = () => $("cfgCard").classList.add("hide");
 $("cfgSave").onclick = async () => {
   const u = $("cfgUrl").value.trim(), k = $("cfgKey").value.trim();
@@ -1068,9 +1098,52 @@ $("cfgSave").onclick = async () => {
   if(!k){ $("cfgMsg").textContent = "کلید را وارد کن."; return; }
   try{ localStorage.setItem("bn_url", u); localStorage.setItem("bn_key", k); }catch(e){}
   $("cfgMsg").textContent = "در حال تست اتصال…";
-  try{ await bnApi("ping"); $("cfgMsg").textContent = "✓ اتصال برقرار شد."; $("cfgCard").classList.add("hide"); load(); }
+  try{ await bnApi("ping"); $("cfgMsg").textContent = "✓ اتصال برقرار شد."; load(); abLoad(); }
   catch(e){ $("cfgMsg").textContent = errText(e); }
 };
+
+const AB_WHEN = {off:"بک‌آپ خودکار خاموش است.", daily:"هر روز حدود ساعت ۳ بامداد (بر اساس منطقه‌ی زمانی اسکریپت).", weekly:"هر جمعه حدود ساعت ۳ بامداد (بر اساس منطقه‌ی زمانی اسکریپت).", monthly:"روز اول هر ماه میلادی حدود ساعت ۳ بامداد (بر اساس منطقه‌ی زمانی اسکریپت)."};
+function fmtDate(iso){ try{ return new Date(iso).toLocaleString("fa-IR"); }catch(e){ return iso; } }
+function fmtSize(n){ n = +n || 0; return n > 1048576 ? (n/1048576).toFixed(1) + " مگابایت" : Math.max(1, Math.round(n/1024)) + " کیلوبایت"; }
+function abErr(e){ return (e && /ناشناخته/.test(e.message||"")) ? "برای فعال شدن بک‌آپ خودکار باید کد اسکریپت گوگل را به نسخه‌ی ۱.۱.۰ به‌روز کنی (راهنما در README)." : errText(e); }
+function abRender(j){
+  const s = j.settings;
+  $("abFreq").value = s.freq; $("abKeep").value = s.keep; $("abImgs").checked = !!s.images; $("abWhen").textContent = AB_WHEN[s.freq] || "";
+  $("abInfo").textContent = s.last && s.last.at ? `آخرین اجرا: ${fmtDate(s.last.at)} — ${s.last.status === "ok" ? "موفق" : "ناموفق (" + s.last.status + ")"}` : "هنوز بک‌آپی گرفته نشده است.";
+  window.__abList = j.backups || [];
+  $("abList").innerHTML = window.__abList.length ? window.__abList.map((b,i)=>`<div class="note" style="cursor:default"><div class="body"><b dir="ltr" style="font-size:13px">${esc(b.name)}</b><small>${esc(fmtDate(b.date))} · ${fmtSize(b.size)} · <a href="${esc(b.url)}" target="_blank" rel="noopener">باز کردن در Drive</a></small><div class="acts"><button class="btn alt" data-ab="${i}">♻️ بازیابی از این بک‌آپ</button></div></div></div>`).join("") : '<div class="msg">هنوز فایلی در پوشه‌ی NokteBin-Backups نیست.</div>';
+}
+async function abLoad(){
+  if(!cfgOk()){ $("abInfo").textContent = "ابتدا اتصال را تنظیم کن."; return; }
+  $("abInfo").textContent = "در حال خواندن تنظیمات بک‌آپ…";
+  try{ abRender(await bnApi("backupGet")); }catch(e){ $("abInfo").textContent = abErr(e); $("abList").innerHTML = ""; }
+}
+$("abFreq").onchange = () => { $("abWhen").textContent = AB_WHEN[$("abFreq").value] || ""; };
+$("abSave").onclick = async () => {
+  $("abSave").disabled = true; $("abInfo").textContent = "در حال ذخیره…";
+  try{ abRender(await bnApi("backupSet", {freq:$("abFreq").value, keep:parseInt($("abKeep").value,10)||6, images:$("abImgs").checked})); $("abInfo").textContent = "✓ تنظیمات ذخیره شد. " + (AB_WHEN[$("abFreq").value]||""); }
+  catch(e){ $("abInfo").textContent = abErr(e); }
+  $("abSave").disabled = false;
+};
+$("abNow").onclick = async () => {
+  $("abNow").disabled = true; $("abInfo").textContent = "در حال ساخت بک‌آپ در Drive… (ممکن است چند ثانیه طول بکشد)";
+  try{ const j = await bnApi("backupNow"); abRender(j); $("abInfo").textContent = `✓ بک‌آپ ساخته شد: ${j.info.books} کتاب، ${j.info.notes} نکته (${fmtSize(j.info.size)}).`; }
+  catch(e){ $("abInfo").textContent = abErr(e); }
+  $("abNow").disabled = false;
+};
+$("abList").addEventListener("click", async ev => {
+  const bt = ev.target.closest("[data-ab]"); if(!bt) return;
+  const b = (window.__abList || [])[parseInt(bt.dataset.ab,10)]; if(!b) return;
+  bt.disabled = true; $("abInfo").textContent = "در حال خواندن فایل بک‌آپ از Drive…";
+  try{
+    const j = await bnApi("backupRead", {id:b.id});
+    const d = JSON.parse(j.text);
+    $("cfgCard").classList.add("hide"); tab(2);
+    bkShowRestore(d);
+    setTimeout(() => { try{ $("bkpBox").scrollIntoView({block:"center"}); }catch(e){} }, 100);
+  }catch(e){ $("abInfo").textContent = (e && e.code) ? abErr(e) : "این فایل بک‌آپ معتبر نیست."; }
+  bt.disabled = false;
+});
 (async () => {
   try{ mcp = await claude.use("mcp"); }catch(e){ mcp = null; }
   if(mcp){ rawMcp = mcp; mcp = { callTool: async (...a) => { await flushAll(); return rawMcp.callTool(...a); } }; }
