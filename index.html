@@ -36,10 +36,9 @@ textarea{min-height:130px;resize:vertical}
 .note small{display:block;color:var(--mu)}
 .msg{font-size:14px;padding:8px 0;color:var(--mu)}
 .err{color:#c0392b}
-.ov{position:fixed;inset:0;z-index:50;background:#000;display:flex;align-items:center;justify-content:center}.ov img{max-width:100%;max-height:100%;object-fit:contain}.ov button{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:22px;cursor:pointer}.imgbtn{border:0;background:none;font-size:20px;cursor:pointer;padding:0 6px;vertical-align:middle}.note{cursor:pointer}.note.sel{background:rgba(180,86,31,.08)}.note .body{flex:1;white-space:pre-wrap;overflow-wrap:anywhere}.acts{display:flex;gap:8px;margin-top:8px}.acts .btn{padding:8px;font-size:14px}#pa{display:none}@media print{body>*:not(#pa){display:none!important}#pa{display:block!important;padding:16px;color:#000;background:#fff}#pa h2{font-size:22px;margin:0 0 12px}#pa .pn{padding:8px 0;border-bottom:1px solid #ccc;page-break-inside:avoid}#pa .pn b{margin-left:6px}#pa img{display:block;max-width:60%;margin-top:6px}}.toast{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:40;background:#2b2620;color:#fff;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.35)}.hide{display:none}
+.ov{position:fixed;inset:0;z-index:50;background:#000;display:flex;align-items:center;justify-content:center}.ov img{max-width:100%;max-height:100%;object-fit:contain}.ov button{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:22px;cursor:pointer}.imgbtn{border:0;background:none;font-size:20px;cursor:pointer;padding:0 6px;vertical-align:middle}.note{cursor:pointer}.note.sel{background:rgba(180,86,31,.08)}.note .body{flex:1;white-space:pre-wrap;overflow-wrap:anywhere}.acts{display:flex;gap:8px;margin-top:8px}.acts .btn{padding:8px;font-size:14px}#pa{display:none}@media print{body>*:not(#pa){display:none!important}#pa{display:block!important;padding:16px;color:#000;background:#fff}#pa h2{font-size:22px;margin:0 0 12px}#pa .pn{padding:8px 0;border-bottom:1px solid #ccc;page-break-inside:avoid}#pa .pn b{margin-left:6px}#pa img{display:block;max-width:60%;margin-top:6px}}.note.dragging{opacity:.65;box-shadow:0 4px 14px rgba(0,0,0,.3);background:var(--bg)}.dragh{touch-action:none;cursor:grab;font-size:22px;line-height:1;padding:4px 8px;user-select:none;-webkit-user-select:none;color:var(--mu)}.toast{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:40;background:#2b2620;color:#fff;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.35)}.hide{display:none}
 mark{background:#ffd54f;color:#000;border-radius:3px;padding:0 2px}.imgx{position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:13px;padding:0}.ov button.nv{top:50%;transform:translateY(-50%);width:44px;height:44px}.ov #ovp{left:auto;right:12px}.ov #ovn{left:12px}.ov #ovmsg{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);color:#fff;text-align:center;font-size:16px;padding:0 20px}.ov #ovc{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);left:0;right:0;text-align:center;color:#fff}
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
 <body>
 <main>
@@ -58,7 +57,7 @@ mark{background:#ffd54f;color:#000;border-radius:3px;padding:0 2px}.imgx{positio
 <input id="cfgKey" dir="ltr" placeholder="کلید ساخته‌شده توسط setup">
 <div class="row"><button class="btn" id="cfgSave">ذخیره و تست اتصال</button><button class="btn alt" id="cfgClose">بستن</button></div>
 <div id="cfgMsg" class="msg"></div>
-<div class="msg">نکته‌بین نسخه‌ی 1.0.1</div>
+<div class="msg">نکته‌بین نسخه‌ی 1.0.2</div>
 </div>
 <div id="status" class="msg">در حال اتصال به گوگل شیت…</div>
 
@@ -88,6 +87,7 @@ mark{background:#ffd54f;color:#000;border-radius:3px;padding:0 2px}.imgx{positio
 </section>
 
 <section id="p3" class="hide">
+<div class="msg">برای تغییر ترتیب نمایش کتاب‌ها، ⠿ را بگیر و بکش یا از ▲ و ▼ استفاده کن. این ترتیب در همه‌ی لیست‌های اپ اعمال می‌شود.</div>
 <div class="card" id="bkList"></div>
 <div id="bkMsg" class="msg"></div>
 <div class="card">
@@ -113,21 +113,22 @@ mark{background:#ffd54f;color:#000;border-radius:3px;padding:0 2px}.imgx{positio
 <label>اندازه‌ی نام کتاب (بالای صفحه)</label><input type="number" id="pdHead" min="12" max="60">
 <label>اندازه‌ی تیتر نکات</label><input type="number" id="pdTitle" min="8" max="40">
 <label>اندازه‌ی متن اصلی نکات</label><input type="number" id="pdBody" min="8" max="40">
-<label>اندازه‌ی تصاویر کوچک</label><select id="pdThumb"><option value="120">کوچک</option><option value="180">متوسط</option><option value="260">بزرگ</option></select>
+<label>اندازه‌ی تصاویر کوچک</label><select id="pdThumb"><option value="120">کوچک</option><option value="180">متوسط</option><option value="260">بزرگ</option><option value="custom">بزرگنمایی دلخواه…</option></select>
+<div id="pdZoomRow" class="hide"><label>ضریب بزرگنمایی تصاویر (۱ = اندازه‌ی معمولی، یعنی «متوسط»؛ مثلاً ۴ یعنی چهار برابر)</label><input type="number" id="pdZoom" min="0.5" max="5.5" step="0.1"></div>
 <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="pdEmbed" style="width:auto;margin-top:6px"> <span>ذخیره‌ی داده‌ی بازیابی داخل فایل (برای برگرداندن کتاب با همین PDF در تب «کتاب‌ها»؛ تصاویر اصلی هم داخل فایل می‌رود و حجم بیشتر می‌شود)</span></label>
 <div class="row"><button class="btn" id="pdGo">دانلود PDF</button><button class="btn alt" id="pdNo">انصراف</button></div>
 </div>
 <div id="spMsg" class="msg"></div>
 </div>
 <div class="card">
-<label>اکسل</label>
-<div class="row"><button class="btn alt" id="xlOut">⬇ دانلود اکسل این کتاب</button></div>
-<div class="row"><label class="btn alt" for="xlIn" style="text-align:center">⬆ افزودن کتاب از اکسل</label><button class="btn alt" id="xlTpl">قالب نمونه</button></div>
-<input type="file" id="xlIn" accept=".xlsx,.xls,.csv" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
-<div id="impBox" class="hide" style="margin-top:10px"></div>
-<div id="xlMsg" class="msg"></div>
+<label>بازیابی</label>
+<div class="row"><button class="btn alt" id="bkBackup">💾 بک‌آپ</button><label class="btn alt" for="bkFile" style="text-align:center">♻️ بازیابی</label></div>
+<input type="file" id="bkFile" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
+<div id="bkpBox" class="hide" style="margin-top:10px"></div>
+<div id="bkpMsg" class="msg"></div>
 </div>
 <div class="card" id="list"></div>
+<div class="card"><label>کتاب در حال مطالعه</label><select id="revSel2"></select></div>
 <div class="row" style="margin-bottom:16px"><button class="btn alt" id="toTop">⬆ رفتن به بالای صفحه</button></div>
 </section>
 </main>
@@ -241,6 +242,7 @@ function hl(t){
   try{ return e.replace(re, m=>`<mark>${m}</mark>`); }catch(x){ return e; }
 }
 function renderList(){
+  if($("revSel2")){ if($("revSel2").innerHTML !== $("revSel").innerHTML) $("revSel2").innerHTML = $("revSel").innerHTML; $("revSel2").value = $("revSel").value; }
   const b = $("revSel").value, L = $("list");
   if(!b){ L.innerHTML = '<div class="msg">کتابی ثبت نشده است.</div>'; return; }
   const items = vis(b);
@@ -365,8 +367,8 @@ async function commitDel(p){
   }
 }
 $("undoBtn").onclick = undoDel;
-document.addEventListener("visibilitychange", () => { if(document.hidden) flushDel(); });
-window.addEventListener("pagehide", () => { flushDel(); });
+document.addEventListener("visibilitychange", () => { if(document.hidden){ flushDel(); flushOrder(); } });
+window.addEventListener("pagehide", () => { flushDel(); flushOrder(); });
 function scrollBottom(){
   setTimeout(() => {
     try{ $("toTop").scrollIntoView({block:"end"}); }catch(e){}
@@ -584,7 +586,9 @@ function tab(n){
 }
 $("t1").onclick = () => tab(1); $("t2").onclick = () => tab(2); $("t3").onclick = () => tab(3);
 $("bookSel").onchange = onBookChange; $("newBook").oninput = updateNext;
-$("revSel").onchange = () => { addKey=null; selKey=null; editKey=null; stopSpeak(); $("spMsg").textContent=""; renderList(); scrollBottom(); }; $("reload").onclick = load;
+$("revSel").onchange = () => { addKey=null; selKey=null; editKey=null; stopSpeak(); $("spMsg").textContent=""; renderList(); scrollBottom(); };
+$("revSel2").onchange = () => { $("revSel").value = $("revSel2").value; $("revSel").onchange(); };
+$("reload").onclick = load;
 $("mic").onclick = mic; $("clr").onclick = () => { $("txt").value=""; };
 $("save").onclick = save;
 
@@ -624,7 +628,7 @@ function printNotes(){
     try{ window.print(); }catch(e){ $("spMsg").textContent = "چاپ در این نمایش ممکن نیست؛ لینک اپ را در Chrome باز کن و دوباره امتحان کن."; }
   });
 }
-const PDF_DEF = {head:25, title:16, body:16, thumb:180, embed:true};
+const PDF_DEF = {head:25, title:16, body:16, thumb:180, embed:true, zoom:2, custom:false};
 function pdfCfg(){ try{ return Object.assign({}, PDF_DEF, JSON.parse(localStorage.getItem("bn_pdf")||"{}")); }catch(e){ return Object.assign({}, PDF_DEF); } }
 function imgToData(id){
   return new Promise(res => { const i = new Image(); i.onload = () => { try{ const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; c.getContext("2d").drawImage(i,0,0); res(c.toDataURL("image/jpeg",0.9)); }catch(e){ res(null); } }; i.onerror = () => res(null); imgUrl(id).then(u => { i.src = u; }).catch(() => res(null)); });
@@ -646,20 +650,29 @@ async function exportPdf(cfg){
     const wrap = (t,w) => { const out=[]; t.split(/\n/).forEach(par => { let line=""; par.split(/\s+/).forEach(wd => { const tr = line ? line+" "+wd : wd; if(line && cx.measureText(tr).width>w){ out.push(line); line=wd; } else line=tr; }); out.push(line); }); return out; };
     newPage(); setF(true,hp); cx.fillText(b, W-M, y+Math.round(hp*0.8)); y += Math.round(hp*1.9); setF(false,bp);
     for(const r of items){
-      const hasImg = ids(r.img).length > 0, tw = W-2*M-ind-(hasImg?T+40:0);
+      const hasImg = ids(r.img).length > 0, side = T <= 260, tw = W-2*M-ind-((hasImg && side)?T+40:0);
       setF(true,tp); const tl = r.title ? wrap(r.title, tw) : [];
       setF(false,bp); const lines = wrap(r.text, tw);
       const ims = [];
-      for(const id of ids(r.img).slice(0,3)){ const im = await imgUrl(id).then(u => new Promise(res => { const i=new Image(); i.onload=()=>res(i); i.onerror=()=>res(null); i.src=u; })).catch(()=>null); if(im){ const k=Math.min(T/im.width, T/im.height, 1); ims.push({im, w:im.width*k, h:im.height*k}); } }
+      for(const id of (side ? ids(r.img).slice(0,3) : ids(r.img))){ const im = await imgUrl(id).then(u => new Promise(res => { const i=new Image(); i.onload=()=>res(i); i.onerror=()=>res(null); i.src=u; })).catch(()=>null); if(im){ const k = side ? Math.min(T/im.width, T/im.height, 1) : Math.min(T/im.width, T/im.height, (W-2*M-ind)/im.width); ims.push({im, w:im.width*k, h:im.height*k}); } }
       const fl = tl.length ? tlh : lh;
-      if(y + Math.max(fl, ims.length?ims[0].h:0) > H-M) newPage();
+      if(y + Math.max(fl, (side && ims.length)?ims[0].h:0) > H-M) newPage();
       const pg = pages.length; let ty = y;
-      ims.forEach(o => { if(ty+o.h <= H-M){ cx.drawImage(o.im, M, ty, o.w, o.h); ty += o.h+10; } });
+      if(side) ims.forEach(o => { if(ty+o.h <= H-M){ cx.drawImage(o.im, M, ty, o.w, o.h); ty += o.h+10; } });
       setF(true,bp); cx.fillText(r.n+".", W-M, y+Math.round(fl*0.8));
       if(tl.length){ setF(true,tp); for(const ln of tl){ if(y+tlh > H-M){ newPage(); setF(true,tp); } cx.fillText(ln, W-M-ind, y+Math.round(tlh*0.8)); y += tlh; } }
       setF(false,bp);
       for(const ln of lines){ if(y+lh > H-M) newPage(); cx.fillText(ln, W-M-ind, y+Math.round(lh*0.8)); y += lh; }
-      if(ims.length && pages.length===pg && y < ty) y = ty;
+      if(side){ if(ims.length && pages.length===pg && y < ty) y = ty; }
+      else if(ims.length){
+        let x = W-M-ind, rowH = 0; y += 8;
+        for(const o of ims){
+          if(x - o.w < M){ y += rowH + 12; x = W-M-ind; rowH = 0; }
+          if(y + o.h > H-M){ newPage(); x = W-M-ind; rowH = 0; }
+          cx.drawImage(o.im, x - o.w, y, o.w, o.h); x -= o.w + 12; rowH = Math.max(rowH, o.h);
+        }
+        y += rowH + 12;
+      }
       y += 24; cx.fillStyle="#ccc"; cx.fillRect(M, y-12, W-2*M, 2); cx.fillStyle="#000";
     }
     let payload = null;
@@ -702,66 +715,132 @@ async function exportPdf(cfg){
     $("spMsg").textContent = (e && e.code==="declined") ? "ذخیره لغو شد." : "خطا در ساخت PDF: " + ((e && e.message) || "نامشخص");
   }
 }
-const HDR = ["کتاب","شماره نکته","متن نکته","تاریخ"];
-async function saveXlsx(aoa, name){
-  if(!window.XLSX){ $("xlMsg").textContent = "کتابخانه اکسل بارگذاری نشد؛ اینترنت را چک کن و صفحه را رفرش کن."; return; }
+// ===== بک‌آپ و بازیابی =====
+async function blobSrc(id){ return imgUrl(id); }
+function blobToDataUrl(b){ return new Promise((res, rej) => { const f = new FileReader(); f.onload = () => res(String(f.result)); f.onerror = () => rej(new Error("read")); f.readAsDataURL(b); }); }
+async function imgRaw(id){
+  try{ const u = await blobSrc(id), r = await fetch(u); if(!r.ok) throw new Error("x"); return await blobToDataUrl(await r.blob()); }
+  catch(e){ return await imgToData(id); }
+}
+function bmsg(t, err){ const m = $("bkpMsg"); m.textContent = t; m.className = "msg" + (err ? " err" : ""); }
+function bkOpenBackup(){
+  const bs = books();
+  if(!bs.length){ bmsg("کتابی برای بک‌آپ نیست."); return; }
+  const rd = 'style="width:auto"', lb = 'style="display:flex;gap:8px;align-items:center;margin-top:6px"';
+  $("bkpBox").innerHTML = `<div class="msg"><b>بک‌آپ</b></div>
+<label ${lb}><input type="radio" name="bkScope" value="all" checked ${rd}> کل برنامه (همه‌ی کتاب‌ها)</label>
+<label ${lb}><input type="radio" name="bkScope" value="one" ${rd}> فقط یک کتاب</label>
+<select id="bkBook" disabled style="margin-top:6px">${bs.map(b=>`<option>${esc(b)}</option>`).join("")}</select>
+<label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="bkImgs" checked ${rd}> تصاویر هم داخل فایل باشند (برای بازیابی کامل لازم است)</label>
+<div class="row"><button class="btn" id="bkGo">ساخت و دانلود بک‌آپ</button><button class="btn alt" id="bkNo">انصراف</button></div>`;
+  $("bkpBox").classList.remove("hide"); bmsg("");
+  document.querySelectorAll('input[name="bkScope"]').forEach(r => { r.onchange = () => { $("bkBook").disabled = document.querySelector('input[name="bkScope"]:checked').value !== "one"; }; });
+  if($("revSel").value) $("bkBook").value = $("revSel").value;
+  $("bkGo").onclick = makeBackup; $("bkNo").onclick = () => $("bkpBox").classList.add("hide");
+}
+async function makeBackup(){
+  const scope = document.querySelector('input[name="bkScope"]:checked').value, withImgs = $("bkImgs").checked, one = $("bkBook").value;
   let D = null; try{ D = window.claude ? await claude.use("downloads") : null; }catch(e){}
-  if(!D){ $("xlMsg").textContent = "ذخیره فایل در این نمایش ممکن نیست؛ لینک اپ را در Chrome باز کن."; return; }
+  if(!D){ bmsg("ذخیره فایل در این نمایش ممکن نیست؛ لینک اپ را در Chrome باز کن.", true); return; }
+  $("bkGo").disabled = true; bmsg("در حال خواندن آخرین داده‌ها…");
   try{
-    const ws = XLSX.utils.aoa_to_sheet(aoa); ws["!cols"] = [{wch:28},{wch:12},{wch:80},{wch:14}];
-    const wb = XLSX.utils.book_new(); wb.Workbook = {Views:[{RTL:true}]}; XLSX.utils.book_append_sheet(wb, ws, "Sheet1");
-    const buf = XLSX.write(wb, {bookType:"xlsx", type:"array"});
-    await D.save({filename:name, data:new Blob([buf], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})});
-    $("xlMsg").textContent = "✓ فایل اکسل آماده شد.";
-  }catch(e){ $("xlMsg").textContent = (e && e.code==="declined") ? "ذخیره لغو شد." : "خطا: " + ((e && e.message) || "نامشخص"); }
+    await flushAll(); await load();
+    const names = scope === "all" ? books() : [one];
+    if(!names.length || !names[0]){ bmsg("کتابی برای بک‌آپ پیدا نشد.", true); $("bkGo").disabled = false; return; }
+    const data = {app:"book-notes-backup", v:1, created:new Date().toISOString(), scope, books:[]};
+    const total = rows.filter(r=>names.includes(r.book)).length; let done = 0;
+    for(const name of names){
+      const notes = [];
+      for(const r of rows.filter(r=>r.book===name).sort((x,y)=>x.n-y.n)){
+        done++; bmsg(`در حال آماده‌سازی نکته‌ها (${done} از ${total})…`);
+        const imgs = [];
+        if(withImgs) for(const id of ids(r.img)){ const u = await imgRaw(id); if(u) imgs.push(u); }
+        notes.push({n:r.n, title:r.title||"", text:r.text, date:r.date||"", imp:!!r.imp, imgs});
+      }
+      data.books.push({name, notes});
+    }
+    const day = new Date().toISOString().slice(0,10);
+    const fname = (scope === "all" ? "backup-all-" : "backup-" + one.replace(/[\\/:*?"<>|]/g,"-") + "-") + day + ".json";
+    await D.save({filename:fname, data:new Blob([JSON.stringify(data)], {type:"application/json"})});
+    bmsg(`✓ بک‌آپ ساخته شد (${names.length} کتاب، ${total} نکته).`);
+    $("bkpBox").classList.add("hide");
+  }catch(e){ bmsg((e && e.code==="declined") ? "ذخیره لغو شد." : "خطا در ساخت بک‌آپ: " + ((e && e.message) || "نامشخص"), true); }
+  if($("bkGo")) $("bkGo").disabled = false;
 }
-function exportXlsx(){
-  const b = $("revSel").value;
-  const items = rows.filter(r=>r.book===b).sort((x,y)=>x.n-y.n);
-  if(!b || !items.length){ $("xlMsg").textContent = "نکته‌ای برای خروجی نیست."; return; }
-  saveXlsx([HDR, ...items.map(r=>[r.book, r.n, r.text, r.date||""])], b.replace(/[\\/:*?"<>|]/g,"-") + ".xlsx");
-}
-function exportTemplate(){ saveXlsx([HDR, ["نام کتاب",1,"متن نکته اول",""], ["نام کتاب",2,"متن نکته دوم",""]], "قالب-نکات-کتاب.xlsx"); }
-let pend = null;
-$("xlIn").onchange = async () => {
-  const f = $("xlIn").files[0]; if(!f) return;
+let bkData = null;
+$("bkFile").onchange = async () => {
+  const f = $("bkFile").files[0]; if(!f) return;
+  bmsg("در حال خواندن فایل…"); $("bkpBox").classList.add("hide"); bkData = null;
   try{
-    if(!window.XLSX) throw new Error("کتابخانه اکسل بارگذاری نشد");
-    const wb = XLSX.read(await f.arrayBuffer(), {type:"array"});
-    const aoa = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {header:1, defval:""});
-    const list = aoa.map((r,i)=>({i, book:String(r[0]||"").trim(), n:parseInt(r[1],10)||0, text:String(r[2]||"").trim(), date:String(r[3]||"").trim()})).filter(o=>o.book && o.text && o.book!==HDR[0]);
-    if(!list.length){ pend=null; $("impBox").classList.add("hide"); $("xlMsg").textContent = "نکته‌ای در فایل پیدا نشد. ستون‌ها باید این ترتیب را داشته باشند: کتاب، شماره نکته، متن نکته، تاریخ."; return; }
-    pend = list;
-    const bs = [...new Set(list.map(o=>o.book))];
-    $("impBox").innerHTML = `<div class="msg">${list.length} نکته از ${bs.length} کتاب پیدا شد:<br>${bs.map(x=>"• "+esc(x)+(books().includes(x)?" (موجود؛ به ادامه شماره‌های فعلی اضافه می‌شود)":"")).join("<br>")}</div><div class="row"><button class="btn" id="impOk">افزودن به اپ و شیت</button><button class="btn alt" id="impNo">انصراف</button></div>`;
-    $("impBox").classList.remove("hide"); $("xlMsg").textContent = "";
-    $("impOk").onclick = doImport; $("impNo").onclick = () => { pend=null; $("impBox").classList.add("hide"); };
-  }catch(e){ $("xlMsg").textContent = "خواندن فایل ناموفق بود: " + ((e && e.message) || "نامشخص"); }
-  $("xlIn").value = "";
+    const d = JSON.parse(await f.text());
+    if(!d || d.app !== "book-notes-backup" || !Array.isArray(d.books) || !d.books.length) throw new Error("bad");
+    bkData = d;
+    const nn = d.books.reduce((a,b)=>a+b.notes.length,0), ni = d.books.reduce((a,b)=>a+b.notes.reduce((x,n)=>x+(n.imgs?n.imgs.length:0),0),0);
+    const exist = d.books.map(b=>b.name).filter(n=>books().includes(n));
+    let when = ""; try{ when = new Date(d.created).toLocaleString("fa-IR"); }catch(e){}
+    const rd = 'style="width:auto"', lb = 'style="display:flex;gap:8px;align-items:flex-start;margin-top:8px"';
+    $("bkpBox").innerHTML = `<div class="msg"><b>بازیابی</b><br>بک‌آپ ${d.scope==="all"?"کل برنامه":"یک کتاب"}: ${d.books.length} کتاب، ${nn} نکته${ni?"، "+ni+" تصویر":""}${when?"<br>ساخته‌شده در "+esc(when):""}</div>
+${exist.length ? `<div class="msg err">این کتاب‌ها از قبل در اپ هستند: ${exist.map(esc).join("، ")}</div>` : ""}
+<label ${lb}><input type="radio" name="rsMode" value="merge" checked ${rd}> <span>فقط کتاب‌های جدید اضافه شود (کتاب‌های هم‌نام دست‌نخورده می‌مانند)</span></label>
+<label ${lb}><input type="radio" name="rsMode" value="replace" ${rd}> <span>کتاب‌های هم‌نام با نسخه‌ی بک‌آپ جایگزین شوند (نکات و عکس‌های فعلی آن‌ها پاک می‌شود)</span></label>
+<div class="row"><button class="btn" id="rsGo">شروع بازیابی</button><button class="btn alt" id="rsX">انصراف</button></div>`;
+    $("bkpBox").classList.remove("hide"); bmsg("");
+    let stage = 0;
+    document.querySelectorAll('input[name="rsMode"]').forEach(r => { r.onchange = () => { stage = 0; $("rsGo").textContent = "شروع بازیابی"; bmsg(""); }; });
+    $("rsX").onclick = () => { bkData = null; $("bkpBox").classList.add("hide"); };
+    $("rsGo").onclick = () => {
+      const mode = document.querySelector('input[name="rsMode"]:checked').value;
+      if(mode === "replace" && exist.length && stage === 0){ stage = 1; $("rsGo").textContent = "بله، جایگزین کن"; bmsg("⚠️ نکات و عکس‌های فعلی این کتاب‌ها پاک و با نسخه‌ی بک‌آپ جایگزین می‌شوند: " + exist.join("، ") + ". برای ادامه دوباره دکمه را بزن.", true); return; }
+      runRestore(d, mode);
+    };
+  }catch(e){ bmsg("این فایل یک بک‌آپ معتبر نکته‌بین نیست.", true); }
+  $("bkFile").value = "";
 };
-async function doImport(){
-  if(!pend || !mcp){ $("xlMsg").textContent = "اتصال به شیت فعال نیست."; return; }
-  $("impOk").disabled = true; $("xlMsg").textContent = "در حال افزودن…";
+async function runRestore(d, mode){
+  if(!mcp){ bmsg("اتصال به شیت فعال نیست.", true); return; }
+  $("rsGo").disabled = true;
   try{
-    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:G"}, {cache:{refresh:true}});
-    const vals = (res.payload && res.payload.values) || [];
-    const last = {}; vals.forEach(v=>{ const b = String(v[0]||"").trim(); last[b] = Math.max(last[b]||0, parseInt(v[1],10)||0); });
-    const today = new Date().toLocaleDateString("fa-IR");
+    await flushAll(); await load();
+    const have = books();
+    const targets = d.books.filter(b => mode === "replace" || !have.includes(b.name));
+    if(!targets.length){ bmsg("همه‌ی کتاب‌های این بک‌آپ از قبل در اپ هستند و چیزی اضافه نشد."); $("rsGo").disabled = false; return; }
+    const total = targets.reduce((a,b)=>a+b.notes.reduce((x,n)=>x+(n.imgs?n.imgs.length:0),0),0); let done = 0, A = null;
+    if(total){ A = await claude.use("assets"); if(!A){ bmsg("ذخیره تصویر در این نمایش ممکن نیست؛ لینک اپ را در Chrome باز کن.", true); $("rsGo").disabled = false; return; } }
     const out = [];
-    [...new Set(pend.map(o=>o.book))].forEach(b => {
-      pend.filter(o=>o.book===b).sort((x,y)=>x.n-y.n||x.i-y.i).forEach(o => { last[b] = (last[b]||0)+1; out.push([b, last[b], o.text, o.date||today, "", "", ""]); });
-    });
-    await mcp.callTool(SRV, "append_values", {spreadsheetId:SID, range:"Sheet1!A1", values:out});
-    rows = vals.filter(v=>v[0] && v[2]).map(mapRow).concat(out.map(v=>({book:v[0], n:v[1], text:v[2], date:v[3], img:"", imp:false, title:""})));
-    cacheSave(); pend = null; $("impBox").classList.add("hide");
-    $("xlMsg").textContent = `✓ ${out.length} نکته به اپ و شیت اضافه شد.`;
-    fillSelects($("bookSel").value, out[0][0]);
+    for(const b of targets){
+      const notes = b.notes.slice().sort((x,y)=>(x.n||0)-(y.n||0));
+      for(let k=0;k<notes.length;k++){
+        const o = notes[k], idl = [];
+        for(const u of (o.imgs||[])){ done++; bmsg(`در حال بازیابی تصاویر (${done} از ${total})…`); idl.push((await A.upload(dataUrlToBlob(u))).id); }
+        out.push([b.name, k+1, String(o.text||""), String(o.date||""), idl.join(","), o.imp ? "1" : "", String(o.title||"")]);
+      }
+    }
+    bmsg("در حال ثبت در شیت…");
+    let finalRows;
+    if(mode === "merge" || !targets.some(b=>have.includes(b.name))){
+      await mcp.callTool(SRV, "append_values", {spreadsheetId:SID, range:"Sheet1!A1", values:out});
+      finalRows = rows.map(r=>[r.book, r.n, r.text, r.date, r.img||"", r.imp?"1":"", r.title||""]).concat(out);
+    }else{
+      const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:G"}, {cache:{refresh:true}});
+      const vals = ((res.payload && res.payload.values) || []).map(v=>[String(v[0]||"").trim(), parseInt(v[1],10)||0, String(v[2]||""), v[3]||"", v[4]?String(v[4]).trim():"", String(v[5]||"").trim(), String(v[6]||"").trim()]);
+      const rep = new Set(targets.map(b=>b.name));
+      const oldImgs = vals.filter(v=>rep.has(v[0])).flatMap(v=>ids(v[4]));
+      const keep = vals.filter(v=>!rep.has(v[0]) && (v[0]||v[2]));
+      finalRows = keep.concat(out);
+      await mcp.callTool(SRV, "update_values", {spreadsheetId:SID, range:`Sheet1!A2:G${finalRows.length+1}`, values:finalRows});
+      if(vals.length > finalRows.length) await mcp.callTool(SRV, "batch_clear_values", {spreadsheetId:SID, ranges:[`Sheet1!A${finalRows.length+2}:G${vals.length+1}`]});
+      if(oldImgs.length){ try{ const A2 = await claude.use("assets"); if(A2) for(const id of oldImgs){ try{ await A2.delete(id); }catch(e){} } }catch(e){} }
+    }
+    rows = finalRows.filter(v=>v[0] && v[2]).map(mapRow);
+    cacheSave(); bkData = null; $("bkpBox").classList.add("hide");
+    fillSelects($("bookSel").value, $("revSel").value);
+    bmsg(`✓ ${targets.length} کتاب با ${out.length} نکته بازیابی شد.` + (d.books.length > targets.length ? ` (${d.books.length-targets.length} کتاب هم‌نام دست‌نخورده ماند.)` : ""));
   }catch(e){
-    $("xlMsg").textContent = errText(e) + " (شیت را چک کن؛ ممکن است بخشی ثبت شده باشد.)";
-    if($("impOk")) $("impOk").disabled = false;
+    bmsg(errText(e) + " (شیت را چک کن؛ ممکن است بخشی ثبت شده باشد.)", true);
+    if($("rsGo")) $("rsGo").disabled = false;
   }
 }
-$("xlOut").onclick = exportXlsx; $("xlTpl").onclick = exportTemplate;
+$("bkBackup").onclick = bkOpenBackup;
 let bkSel = null, bkMode = null;
 function renderBooks(){
   const L = $("bkList"), bs = books();
@@ -772,19 +851,90 @@ function renderBooks(){
     if(bkSel===b && bkMode==="ren") extra = `<input id="bkNew" value="${esc(b)}" style="margin-top:8px"><div class="acts"><button class="btn" data-bk="${i}" data-act="rensave">ذخیره نام</button><button class="btn alt" data-bk="${i}" data-act="cancel">انصراف</button></div>`;
     else if(bkSel===b && bkMode==="del") extra = `<div class="msg err" style="margin-top:8px">⚠️ مطمئنی می‌خواهی کتاب «${esc(b)}» و همه‌ی ${c} نکته‌ی آن را برای همیشه حذف کنی؟ این کار از گوگل شیت هم پاکش می‌کند و برگشت‌پذیر نیست.</div><div class="acts"><button class="btn rec" data-bk="${i}" data-act="delyes">بله، حذف کن</button><button class="btn alt" data-bk="${i}" data-act="cancel">نه، انصراف</button></div>`;
     else extra = `<div class="acts"><button class="btn alt" data-bk="${i}" data-act="ren">✏️ تغییر نام</button><button class="btn alt" data-bk="${i}" data-act="del">🗑 حذف</button></div>`;
-    return `<div class="note" style="cursor:default"><div class="num">${c}</div><div class="body"><b>${esc(b)}</b><small>${c} نکته</small>${extra}</div></div>`;
+    return `<div class="note" data-book="${esc(b)}" style="cursor:default"><div class="num">${c}</div><div class="body"><b>${esc(b)}</b><small>${c} نکته</small>${extra}</div><div style="display:flex;flex-direction:column;align-items:center"><button class="imgbtn" data-act="up" data-bk="${i}" style="font-size:16px;padding:2px 8px" title="بالاتر">▲</button><span class="dragh" title="بکش و جابه‌جا کن">⠿</span><button class="imgbtn" data-act="down" data-bk="${i}" style="font-size:16px;padding:2px 8px" title="پایین‌تر">▼</button></div></div>`;
   }).join("");
 }
 $("bkList").addEventListener("click", ev => {
   const bt = ev.target.closest("[data-act]"); if(!bt) return;
   const b = books()[parseInt(bt.dataset.bk,10)]; if(b===undefined) return;
   const a = bt.dataset.act;
+  if(a==="up"){ moveBook(parseInt(bt.dataset.bk,10), -1); return; }
+  if(a==="down"){ moveBook(parseInt(bt.dataset.bk,10), 1); return; }
   if(a==="ren"){ bkSel=b; bkMode="ren"; renderBooks(); const i=$("bkNew"); if(i) i.focus(); }
   else if(a==="del"){ bkSel=b; bkMode="del"; renderBooks(); }
   else if(a==="cancel"){ bkSel=null; bkMode=null; renderBooks(); }
   else if(a==="rensave") renameBook(b, ($("bkNew").value||"").trim());
   else if(a==="delyes") deleteBook(b);
 });
+function applyOrder(names){
+  const cur = books();
+  if(names.length !== cur.length || names.every((n,i)=>n===cur[i])){ renderBooks(); return; }
+  const ix = new Map(names.map((n,i)=>[n,i]));
+  rows = rows.map((r,i)=>({r,i})).sort((a,b)=> ((ix.has(a.r.book)?ix.get(a.r.book):9999) - (ix.has(b.r.book)?ix.get(b.r.book):9999)) || (a.i-b.i)).map(o=>o.r);
+  cacheSave();
+  fillSelects($("bookSel").value, $("revSel").value);
+  $("bkMsg").textContent = "در حال ذخیره‌ی ترتیب جدید…";
+  scheduleOrderSave();
+}
+function moveBook(i, d){
+  const names = books(), j = i + d;
+  if(j < 0 || j >= names.length) return;
+  [names[i], names[j]] = [names[j], names[i]];
+  applyOrder(names);
+}
+let orderTimer = null, orderBusy = null;
+function scheduleOrderSave(){ clearTimeout(orderTimer); orderTimer = setTimeout(() => { flushOrder(); }, 700); }
+async function flushOrder(){
+  if(orderBusy) return orderBusy;
+  if(!orderTimer) return;
+  clearTimeout(orderTimer); orderTimer = null;
+  const names = books();
+  orderBusy = persistOrder(names).finally(() => { orderBusy = null; });
+  return orderBusy;
+}
+async function persistOrder(names){
+  if(!rawMcp) return;
+  try{
+    const res = await rawMcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:G"}, {cache:{refresh:true}});
+    const vals = ((res.payload && res.payload.values) || []).map(v=>[String(v[0]||"").trim(), parseInt(v[1],10)||0, String(v[2]||""), v[3]||"", v[4]?String(v[4]).trim():"", String(v[5]||"").trim(), String(v[6]||"").trim()]);
+    if(!vals.length) return;
+    const ix = new Map(names.map((n,i)=>[n,i]));
+    const out = vals.map((v,i)=>({v,i})).sort((a,b)=> ((ix.has(a.v[0])?ix.get(a.v[0]):9999) - (ix.has(b.v[0])?ix.get(b.v[0]):9999)) || (a.i-b.i)).map(o=>o.v);
+    await rawMcp.callTool(SRV, "update_values", {spreadsheetId:SID, range:`Sheet1!A2:G${out.length+1}`, values:out});
+    $("bkMsg").textContent = "✓ ترتیب کتاب‌ها ذخیره شد.";
+  }catch(e){
+    $("bkMsg").textContent = errText(e) + " (ترتیب در شیت ذخیره نشد؛ لیست دوباره خوانده می‌شود.)";
+    setTimeout(() => { load(); }, 50);
+  }
+}
+async function flushAll(){ await flushDel(); await flushOrder(); }
+// کشیدن و رها کردن
+let drag = null;
+$("bkList").addEventListener("pointerdown", ev => {
+  const h = ev.target.closest(".dragh"); if(!h) return;
+  const el = h.closest(".note"); if(!el) return;
+  drag = {el, id:ev.pointerId}; el.classList.add("dragging");
+  try{ h.setPointerCapture(ev.pointerId); }catch(e){}
+  ev.preventDefault();
+});
+$("bkList").addEventListener("pointermove", ev => {
+  if(!drag) return; ev.preventDefault();
+  const y = ev.clientY;
+  if(y < 80) window.scrollBy(0, -14); else if(y > window.innerHeight - 80) window.scrollBy(0, 14);
+  const under = document.elementFromPoint(ev.clientX, ev.clientY);
+  const tgt = under && under.closest ? under.closest("#bkList .note") : null;
+  if(tgt && tgt !== drag.el){
+    const r = tgt.getBoundingClientRect();
+    tgt.parentNode.insertBefore(drag.el, ev.clientY < r.top + r.height/2 ? tgt : tgt.nextSibling);
+  }
+});
+function endDrag(){
+  if(!drag) return;
+  drag.el.classList.remove("dragging"); drag = null;
+  applyOrder([...$("bkList").querySelectorAll(".note")].map(n => n.dataset.book));
+}
+$("bkList").addEventListener("pointerup", endDrag);
+$("bkList").addEventListener("pointercancel", endDrag);
 async function renameBook(old, nn){
   if(!nn){ $("bkMsg").textContent = "نام کتاب نمی‌تواند خالی باشد."; return; }
   if(nn===old){ bkSel=null; bkMode=null; renderBooks(); return; }
@@ -830,16 +980,19 @@ async function onEditPick(inp){
 $("imgEdit").onchange = () => onEditPick($("imgEdit")); $("imgEditCam").onchange = () => onEditPick($("imgEditCam"));
 function pdfOpen(){
   const c = pdfCfg();
-  $("pdHead").value = c.head; $("pdTitle").value = c.title; $("pdBody").value = c.body; $("pdThumb").value = String(c.thumb); $("pdEmbed").checked = !!c.embed;
+  $("pdHead").value = c.head; $("pdTitle").value = c.title; $("pdBody").value = c.body; $("pdThumb").value = c.custom ? "custom" : (["120","180","260"].includes(String(c.thumb)) ? String(c.thumb) : "180"); $("pdZoom").value = c.zoom; $("pdEmbed").checked = !!c.embed; pdSync();
   $("pdfSet").classList.toggle("hide");
 }
+function pdSync(){ $("pdZoomRow").classList.toggle("hide", $("pdThumb").value !== "custom"); }
+$("pdThumb").onchange = pdSync;
 function clampN(v, lo, hi, d){ v = parseFloat(v); if(!isFinite(v)) return d; return Math.min(hi, Math.max(lo, v)); }
 $("prt").onclick = pdfOpen;
 $("pdNo").onclick = () => $("pdfSet").classList.add("hide");
 $("pdGo").onclick = () => {
-  const c = { head:clampN($("pdHead").value,12,60,PDF_DEF.head), title:clampN($("pdTitle").value,8,40,PDF_DEF.title), body:clampN($("pdBody").value,8,40,PDF_DEF.body), thumb:parseInt($("pdThumb").value,10)||180, embed:$("pdEmbed").checked };
+  const c = { head:clampN($("pdHead").value,12,60,PDF_DEF.head), title:clampN($("pdTitle").value,8,40,PDF_DEF.title), body:clampN($("pdBody").value,8,40,PDF_DEF.body), thumb:180, embed:$("pdEmbed").checked, zoom:clampN($("pdZoom").value,0.5,5.5,2), custom:$("pdThumb").value === "custom" };
+  c.thumb = c.custom ? Math.round(180*c.zoom) : (parseInt($("pdThumb").value,10)||180);
   try{ localStorage.setItem("bn_pdf", JSON.stringify(c)); }catch(e){}
-  $("pdHead").value = c.head; $("pdTitle").value = c.title; $("pdBody").value = c.body;
+  $("pdHead").value = c.head; $("pdTitle").value = c.title; $("pdBody").value = c.body; $("pdZoom").value = c.zoom;
   exportPdf(c);
 };
 $("toTop").onclick = () => {
@@ -920,7 +1073,7 @@ $("cfgSave").onclick = async () => {
 };
 (async () => {
   try{ mcp = await claude.use("mcp"); }catch(e){ mcp = null; }
-  if(mcp){ rawMcp = mcp; mcp = { callTool: async (...a) => { await flushDel(); return rawMcp.callTool(...a); } }; }
+  if(mcp){ rawMcp = mcp; mcp = { callTool: async (...a) => { await flushAll(); return rawMcp.callTool(...a); } }; }
   if(!cfgOk()){ setStatus("ابتدا اتصال به گوگل شیت را تنظیم کن.", true); openCfg(); } else load();
 })();
 if("serviceWorker" in navigator){ window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(()=>{}); }); }
