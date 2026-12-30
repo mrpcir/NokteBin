@@ -36,7 +36,7 @@ textarea{min-height:130px;resize:vertical}
 .note small{display:block;color:var(--mu)}
 .msg{font-size:14px;padding:8px 0;color:var(--mu)}
 .err{color:#c0392b}
-.ov{position:fixed;inset:0;z-index:50;background:#000;display:flex;align-items:center;justify-content:center}.ov img{max-width:100%;max-height:100%;object-fit:contain}.ov button{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:22px;cursor:pointer}.imgbtn{border:0;background:none;font-size:20px;cursor:pointer;padding:0 6px;vertical-align:middle}.note{cursor:pointer}.note.sel{background:rgba(180,86,31,.08)}.note .body{flex:1;white-space:pre-wrap;overflow-wrap:anywhere}.acts{display:flex;gap:8px;margin-top:8px}.acts .btn{padding:8px;font-size:14px}#pa{display:none}@media print{body>*:not(#pa){display:none!important}#pa{display:block!important;padding:16px;color:#000;background:#fff}#pa h2{font-size:22px;margin:0 0 12px}#pa .pn{padding:8px 0;border-bottom:1px solid #ccc;page-break-inside:avoid}#pa .pn b{margin-left:6px}#pa img{display:block;max-width:60%;margin-top:6px}}.note.dragging{opacity:.65;box-shadow:0 4px 14px rgba(0,0,0,.3);background:var(--bg)}.dragh{touch-action:none;cursor:grab;font-size:22px;line-height:1;padding:4px 8px;user-select:none;-webkit-user-select:none;color:var(--mu)}.toast{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:40;background:#2b2620;color:#fff;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.35)}.hide{display:none}
+.ov{position:fixed;inset:0;z-index:50;background:#000;display:flex;align-items:center;justify-content:center}.ov img{max-width:100%;max-height:100%;object-fit:contain}.ov button{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:22px;cursor:pointer}.imgbtn{border:0;background:none;font-size:20px;cursor:pointer;padding:0 6px;vertical-align:middle}.note{cursor:pointer}.note.sel{background:rgba(180,86,31,.08)}.note .body{flex:1;white-space:pre-wrap;overflow-wrap:anywhere}.acts{display:flex;gap:8px;margin-top:8px}.acts .btn{padding:8px;font-size:14px}#pa{display:none}@media print{body>*:not(#pa){display:none!important}#pa{display:block!important;padding:16px;color:#000;background:#fff}#pa h2{font-size:22px;margin:0 0 12px}#pa .pn{padding:8px 0;border-bottom:1px solid #ccc;page-break-inside:avoid}#pa .pn b{margin-left:6px}#pa img{display:block;max-width:60%;margin-top:6px}}.note.dragging{opacity:.65;box-shadow:0 4px 14px rgba(0,0,0,.3);background:var(--bg)}.dragh{touch-action:none;cursor:grab;font-size:22px;line-height:1;padding:4px 8px;user-select:none;-webkit-user-select:none;color:var(--mu)}a.ref{color:var(--ac);font-weight:bold;text-decoration:none;border-bottom:1px dotted var(--ac);white-space:nowrap}.ref.bad{color:var(--mu);font-weight:normal}@keyframes fl{0%,60%{background:rgba(255,213,79,.5)}100%{background:transparent}}.note.flash{animation:fl 2.2s}#mentionBox{position:fixed;z-index:60;background:var(--card);border:1px solid var(--bd);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);max-height:40vh;overflow:auto}#mentionBox .mi{display:block;width:100%;text-align:right;border:0;border-bottom:1px solid var(--bd);background:none;color:var(--tx);font:inherit;font-size:14px;padding:9px 12px;cursor:pointer}#mentionBox .mi:last-child{border:0}#mentionBox .mi:hover{background:var(--bg)}.toast{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:40;background:#2b2620;color:#fff;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.35)}.hide{display:none}
 mark{background:#ffd54f;color:#000;border-radius:3px;padding:0 2px}.imgx{position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:13px;padding:0}.ov button.nv{top:50%;transform:translateY(-50%);width:44px;height:44px}.ov #ovp{left:auto;right:12px}.ov #ovn{left:12px}.ov #ovmsg{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);color:#fff;text-align:center;font-size:16px;padding:0 20px}.ov #ovc{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);left:0;right:0;text-align:center;color:#fff}
 </style>
 </head>
@@ -69,7 +69,7 @@ mark{background:#ffd54f;color:#000;border-radius:3px;padding:0 2px}.imgx{positio
 <div class="row"><button class="btn" id="abSave">ذخیره‌ی تنظیمات بک‌آپ</button><button class="btn alt" id="abNow">همین الان بک‌آپ بگیر</button></div>
 <div id="abInfo" class="msg"></div>
 <div id="abList"></div>
-<div class="msg">نکته‌بین نسخه‌ی 1.1.0</div>
+<div class="msg">نکته‌بین نسخه‌ی 1.2.0</div>
 </div>
 <div id="status" class="msg">در حال اتصال به گوگل شیت…</div>
 
@@ -82,7 +82,7 @@ mark{background:#ffd54f;color:#000;border-radius:3px;padding:0 2px}.imgx{positio
 <label>موضوع (تیتر نکته)</label>
 <input id="ttl" placeholder="مثلاً: اول از خودت پرداخت کن">
 <label>متن نکته (توضیحات)</label>
-<textarea id="txt" placeholder="با دکمه ضبط صدا بگو، یا تایپ کن"></textarea>
+<textarea id="txt" placeholder="با دکمه ضبط صدا بگو، یا تایپ کن. با نوشتن @ می‌توانی به نکته‌ی دیگری اشاره کنی."></textarea>
 <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="impChk" style="width:auto"> ⭐ این نکته مهم است</label>
 <label>تصویر (اختیاری)</label>
 <div class="row"><label class="btn alt" for="imgIn" style="text-align:center">🖼 انتخاب از گالری</label><label class="btn alt" for="imgCam" style="text-align:center">📷 گرفتن عکس</label></div>
@@ -144,6 +144,7 @@ mark{background:#ffd54f;color:#000;border-radius:3px;padding:0 2px}.imgx{positio
 <div class="row" style="margin-bottom:16px"><button class="btn alt" id="toTop">⬆ رفتن به بالای صفحه</button></div>
 </section>
 </main>
+<div id="backBar" class="toast hide" style="bottom:calc(env(safe-area-inset-bottom,0px) + 74px)"><span style="flex:1">رفتی به نکته‌ی مورد اشاره</span><button id="backBtn" class="btn" style="flex:none;padding:8px 14px">↩ بازگشت</button></div>
 <div id="undoBar" class="toast hide"><span style="flex:1">نکته حذف شد</span><button id="undoBtn" class="btn" style="flex:none;padding:8px 14px">↩ بازگردانی (<span id="undoSec">7</span>)</button></div>
 <input type="file" id="imgEdit" accept="image/*" multiple style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
 <input type="file" id="imgEditCam" accept="image/*" capture="environment" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
@@ -195,7 +196,7 @@ const SRV = "Google Sheets";
 })();
 let mcp = null, rows = []; // rows: {book, n, text, date}
 const $ = id => document.getElementById(id);
-const mapRow = v => ({book:String(v[0]).trim(), n:parseInt(v[1],10)||0, text:String(v[2]), date:v[3]||"", img:v[4]?String(v[4]).trim():"", imp:String(v[5]||"").trim()==="1", title:String(v[6]||"").trim()});
+const mapRow = v => ({book:String(v[0]).trim(), n:parseInt(v[1],10)||0, text:String(v[2]), date:v[3]||"", img:v[4]?String(v[4]).trim():"", imp:String(v[5]||"").trim()==="1", title:String(v[6]||"").trim(), id:String(v[7]||"").trim()});
 const ids = s => String(s||"").split(",").map(x=>x.trim()).filter(Boolean);
 const NEW = "__new__";
 
@@ -238,14 +239,14 @@ function updateNext(){
   const b = curBook();
   $("nextNum").textContent = b ? `شماره نکته بعدی: ${lastNum(b)+1}` : "";
 }
-let delKey = null, addKey = null, selKey = null, editKey = null, editKeep = null, editNew = [], editDraft = null;
+let moveKey = null, delKey = null, addKey = null, selKey = null, editKey = null, editKeep = null, editNew = [], editDraft = null;
 function resetEditImg(){ editNew.forEach(o=>{ try{ URL.revokeObjectURL(o.url); }catch(e){} }); editNew=[]; editKeep=null; editDraft=null; }
 function keepDraft(){ if(editKey && $("editTxt")) editDraft = {t:$("editTxt").value, ttl:$("editTtl").value}; }
 const nrm = x => String(x||"").replace(/ي/g,"ی").replace(/ك/g,"ک").toLowerCase();
 function qry(){ return $("srch") ? $("srch").value.trim() : ""; }
 function vis(b, noAll){
-  const o = $("impOnly") && $("impOnly").checked, q = nrm(qry()), all = !noAll && !!q && $("srchAll") && $("srchAll").checked;
-  return rows.filter(r=>(all || r.book===b) && (!o || r.imp) && (!q || nrm(r.text+" "+(r.title||"")).includes(q)))
+  const mp = idMapNow(), o = $("impOnly") && $("impOnly").checked, q = nrm(qry()), all = !noAll && !!q && $("srchAll") && $("srchAll").checked;
+  return rows.filter(r=>(all || r.book===b) && (!o || r.imp) && (!q || nrm(plainText(r.text, mp)+" "+(r.title||"")).includes(q)))
     .sort((x,y)=> all ? (x.book<y.book?-1:x.book>y.book?1:x.n-y.n) : x.n-y.n);
 }
 function hl(t){
@@ -260,26 +261,29 @@ function renderList(){
   const items = vis(b);
   if(!items.length){ L.innerHTML = '<div class="msg">' + (qry() ? "نتیجه‌ای پیدا نشد." : (($("impOnly")&&$("impOnly").checked) ? "نکته مهمی ثبت نشده است." : "نکته‌ای ثبت نشده است.")) + '</div>'; return; }
   L.innerHTML = (qry() ? `<div class="msg">${items.length} نتیجه</div>` : "") + items.map(r=>{
-    const k = r.book+"|"+r.n, sel = selKey === k, ed = editKey === k, ad = addKey === k, dl = delKey === k;
-    let inner = (r.imp?"⭐ ":"") + (r.title?`<b>${hl(r.title)}</b><br>`:"") + hl(r.text);
+    const k = r.book+"|"+r.n, sel = selKey === k, ed = editKey === k, ad = addKey === k, dl = delKey === k, mv = moveKey === k;
+    let inner = (r.imp?"⭐ ":"") + (r.title?`<b>${hl(r.title)}</b><br>`:"") + richText(r);
     if(ed){
       const lb = 'class="btn alt" style="text-align:center;padding:8px;font-size:14px"';
       const keep = editKeep || ids(r.img);
       const wrapS = 'style="position:relative;display:inline-block"', imS = 'style="width:90px;height:90px;object-fit:cover;border-radius:8px"';
       const thumbs = keep.map((id,i)=>`<span ${wrapS}><img src="${bu(id)}" alt="" ${imS}><button class="imgx" data-act="rmold" data-i="${i}">✕</button></span>`).join("") + editNew.map((o,i)=>`<span ${wrapS}><img src="${o.url}" alt="" ${imS}><button class="imgx" data-act="rmnew" data-i="${i}">✕</button></span>`).join("");
-      inner = `<input id="editTtl" placeholder="موضوع" value="${esc(editDraft?editDraft.ttl:(r.title||""))}" style="margin-bottom:6px"><textarea id="editTxt" style="min-height:90px">${esc(editDraft?editDraft.t:r.text)}</textarea><div style="margin-top:8px">${thumbs?`<div style="display:flex;flex-wrap:wrap;gap:8px">${thumbs}</div>`:'<div class="msg">بدون تصویر</div>'}<div class="acts"><label ${lb} for="imgEdit">🖼 افزودن عکس</label><label ${lb} for="imgEditCam">📷 دوربین</label></div></div>`;
+      inner = `<input id="editTtl" placeholder="موضوع" value="${esc(editDraft?editDraft.ttl:(r.title||""))}" style="margin-bottom:6px"><textarea id="editTxt" style="min-height:90px">${esc(editDraft?editDraft.t:toEditable(r.text, r.book))}</textarea><div style="margin-top:8px">${thumbs?`<div style="display:flex;flex-wrap:wrap;gap:8px">${thumbs}</div>`:'<div class="msg">بدون تصویر</div>'}<div class="acts"><label ${lb} for="imgEdit">🖼 افزودن عکس</label><label ${lb} for="imgEditCam">📷 دوربین</label></div></div>`;
     }
     let extra = "";
     if(ed) extra = `<div class="acts"><button class="btn" data-act="saveEdit">ذخیره تغییر</button><button class="btn alt" data-act="cancel">انصراف</button></div>`;
     else if(ad) extra = `<div style="margin-top:10px;border-top:1px dashed var(--bd);padding-top:8px"><div class="msg">نکته‌ی جدید بعد از نکته‌ی ${r.n} قرار می‌گیرد (می‌شود شماره‌ی ${r.n+1} و نکات بعدی یکی جلو می‌روند)</div><input id="addTtl" placeholder="موضوع (اختیاری)" style="margin-bottom:6px"><textarea id="addTxt" style="min-height:90px" placeholder="متن نکته"></textarea><label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="addImp" style="width:auto"> ⭐ مهم</label><div class="acts"><button class="btn" data-act="addsave">ثبت نکته</button><button class="btn alt" data-act="addcancel">انصراف</button></div></div>`;
+    else if(mv){ const cnt = rows.filter(x=>x.book===r.book).length; extra = `<div style="margin-top:10px;border-top:1px dashed var(--bd);padding-top:8px"><div class="msg">این نکته به چه شماره‌ای منتقل شود؟ (از ۱ تا ${cnt})</div><input id="mvNum" type="number" inputmode="numeric" min="1" max="${cnt}" value="${r.n}"><div class="acts"><button class="btn" data-act="mvsave">انتقال</button><button class="btn alt" data-act="mvcancel">انصراف</button></div></div>`; }
     else if(dl) extra = `<div class="msg err" style="margin-top:8px">⚠️ مطمئنی می‌خوای نکته‌ی ${r.n} حذف بشه؟</div><div class="acts"><button class="btn rec" data-act="delyes">بله، حذف کن</button><button class="btn alt" data-act="delno">نه، انصراف</button></div>`;
-    else if(sel) extra = `<div class="acts"><button class="btn" data-act="edit">✏️ اصلاح</button><button class="btn alt" data-act="imp">${r.imp?"☆ برداشتن مهم":"⭐ مهم"}</button><button class="btn rec" data-act="del">🗑 حذف</button><button class="btn alt" data-act="cancel">انصراف</button></div><div class="acts" style="align-items:center"><button class="btn alt" data-act="addafter" title="افزودن نکته‌ی جدید بعد از این نکته" style="flex:none;width:40px;height:40px;border-radius:50%;padding:0;font-size:22px;line-height:1">＋</button><span class="msg" style="padding:0">نکته‌ی جدید بعد از این</span></div>`;
-    return `<div class="note${sel||ed||ad||dl?" sel":""}" data-n="${r.n}" data-b="${esc(r.book)}"><div class="num">${r.n}</div><div class="body">${inner}<small>${($("srchAll")&&$("srchAll").checked&&qry())?esc(r.book)+" · ":""}${esc(r.date||"")}${r.img?` <button class="imgbtn" data-act="img" title="نمایش تصویر">🖼${ids(r.img).length>1?" "+ids(r.img).length:""}</button>`:""}</small>${(ed||ad)?"":`<button class="imgbtn" data-act="copy" title="کپی متن نکته" style="font-size:14px;color:var(--mu);padding:2px 0">📋 کپی</button>`}${extra}</div></div>`;
+    else if(sel) extra = `<div class="acts"><button class="btn" data-act="edit">✏️ اصلاح</button><button class="btn alt" data-act="imp">${r.imp?"☆ برداشتن مهم":"⭐ مهم"}</button><button class="btn rec" data-act="del">🗑 حذف</button><button class="btn alt" data-act="cancel">انصراف</button></div><div class="acts" style="align-items:center"><button class="btn alt" data-act="addafter" title="افزودن نکته‌ی جدید بعد از این نکته" style="flex:none;width:40px;height:40px;border-radius:50%;padding:0;font-size:22px;line-height:1">＋</button><span class="msg" style="padding:0">نکته‌ی جدید بعد از این</span><button class="btn alt" data-act="move" style="margin-inline-start:auto;flex:none">↕ جابجایی</button></div>`;
+    return `<div class="note${sel||ed||ad||dl||mv?" sel":""}" data-n="${r.n}" data-b="${esc(r.book)}"><div class="num">${r.n}</div><div class="body">${inner}<small>${($("srchAll")&&$("srchAll").checked&&qry())?esc(r.book)+" · ":""}${esc(r.date||"")}${r.img?` <button class="imgbtn" data-act="img" title="نمایش تصویر">🖼${ids(r.img).length>1?" "+ids(r.img).length:""}</button>`:""}</small>${(ed||ad)?"":`<button class="imgbtn" data-act="copy" title="کپی متن نکته" style="font-size:14px;color:var(--mu);padding:2px 0">📋 کپی</button>`}${extra}</div></div>`;
   }).join("");
   if(editKey){ const t=$("editTxt"); if(t){ t.focus(); } }
   if(addKey){ const t=$("addTxt"); if(t){ t.focus(); } }
 }
 $("list").addEventListener("click", ev => {
+  const rf = ev.target.closest("a.ref");
+  if(rf){ ev.preventDefault(); const og = rf.closest(".note"), orow = og ? rows.find(r=>r.book===og.dataset.b && String(r.n)===og.dataset.n) : null; gotoNote(rf.dataset.ref, orow ? orow.id : null); return; }
   if(ev.target.closest("textarea, input, label")) return;
   const act = ev.target.closest("[data-act]");
   const el = ev.target.closest(".note"); if(!el) return;
@@ -288,7 +292,10 @@ $("list").addEventListener("click", ev => {
     const a = act.dataset.act;
     if(a==="img"){ const r = rows.find(r=>r.book===b && r.n===n); const IL = r ? ids(r.img) : []; if(IL.length) openOv(IL); return; }
     if(a==="imp"){ toggleImp(b, n); return; }
-    if(a==="copy"){ const rc = rows.find(r=>r.book===b && r.n===n); if(rc){ copyText((rc.title ? rc.title + "\n" : "") + rc.text).then(ok => { act.textContent = ok ? "✓ کپی شد" : "✗ کپی نشد"; setTimeout(() => { act.textContent = "📋 کپی"; }, 1500); }); } return; }
+    if(a==="copy"){ const rc = rows.find(r=>r.book===b && r.n===n); if(rc){ copyText((rc.title ? rc.title + "\n" : "") + plainText(rc.text)).then(ok => { act.textContent = ok ? "✓ کپی شد" : "✗ کپی نشد"; setTimeout(() => { act.textContent = "📋 کپی"; }, 1500); }); } return; }
+    if(a==="move"){ moveKey = k; renderList(); const mi = $("mvNum"); if(mi){ mi.focus(); mi.select(); } return; }
+    if(a==="mvcancel"){ moveKey = null; renderList(); return; }
+    if(a==="mvsave"){ moveNote(b, n, parseInt($("mvNum").value, 10)); return; }
     if(a==="del"){ delKey = k; renderList(); return; }
     if(a==="delno"){ delKey = null; renderList(); return; }
     if(a==="delyes"){ delKey = null; softDelete(b, n); return; }
@@ -299,10 +306,10 @@ $("list").addEventListener("click", ev => {
     if(a==="addafter"){ addKey = k; renderList(); return; }
     if(a==="addcancel"){ addKey = null; renderList(); return; }
     if(a==="addsave"){ addAfter(b, n); return; }
-    if(a==="cancel"){ resetEditImg(); selKey=null; editKey=null; addKey=null; delKey=null; renderList(); return; }
+    if(a==="cancel"){ resetEditImg(); selKey=null; editKey=null; addKey=null; delKey=null; moveKey=null; renderList(); return; }
   }
   if(editKey || addKey) return;
-  delKey = null;
+  delKey = null; moveKey = null;
   selKey = (selKey === k) ? null : k; renderList();
 });
 
@@ -360,8 +367,8 @@ async function flushDel(){
 async function commitDel(p){
   $("spMsg").textContent = "در حال حذف از شیت…";
   try{
-    const res = await rawMcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:G"}, {cache:{refresh:true}});
-    const vals = ((res.payload && res.payload.values) || []).map(v=>[String(v[0]||"").trim(), parseInt(v[1],10)||0, String(v[2]||""), v[3]||"", v[4]?String(v[4]).trim():"", String(v[5]||"").trim(), String(v[6]||"").trim()]);
+    const res = await rawMcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:H"}, {cache:{refresh:true}});
+    const vals = ((res.payload && res.payload.values) || []).map(v=>[String(v[0]||"").trim(), parseInt(v[1],10)||0, String(v[2]||""), v[3]||"", v[4]?String(v[4]).trim():"", String(v[5]||"").trim(), String(v[6]||"").trim(), String(v[7]||"").trim()]);
     const idx = vals.findIndex(v=>v[0]===p.book && v[1]===p.n);
     if(idx<0){ $("spMsg").textContent = "این نکته قبلاً از شیت حذف شده بود."; return; }
     const oldImgs = ids(vals[idx][4]);
@@ -369,8 +376,8 @@ async function commitDel(p){
     const same = vals.map((v,i)=>({v,i})).filter(o=>o.v[0]===p.book).sort((x,y)=>x.v[1]-y.v[1]||x.i-y.i);
     same.forEach((o,k)=>{ o.v[1]=k+1; });
     const total = vals.length;
-    if(total>0) await rawMcp.callTool(SRV, "update_values", {spreadsheetId:SID, range:`Sheet1!A2:G${total+1}`, values:vals});
-    await rawMcp.callTool(SRV, "batch_clear_values", {spreadsheetId:SID, ranges:[`Sheet1!A${total+2}:G${total+2}`]});
+    if(total>0) await rawMcp.callTool(SRV, "update_values", {spreadsheetId:SID, range:`Sheet1!A2:H${total+1}`, values:vals});
+    await rawMcp.callTool(SRV, "batch_clear_values", {spreadsheetId:SID, ranges:[`Sheet1!A${total+2}:H${total+2}`]});
     if(oldImgs.length){ try{ const A = await claude.use("assets"); if(A) for(const id of oldImgs){ try{ await A.delete(id); }catch(e){} } }catch(e){} }
     $("spMsg").textContent = "✓ نکته حذف شد و شماره‌ها در شیت هم مرتب شد.";
   }catch(e){
@@ -381,6 +388,110 @@ async function commitDel(p){
 $("undoBtn").onclick = undoDel;
 document.addEventListener("visibilitychange", () => { if(document.hidden){ flushDel(); flushOrder(); } });
 window.addEventListener("pagehide", () => { flushDel(); flushOrder(); });
+// ===== ارجاع بین نکته‌ها (@) =====
+const TOKEN_SRC = "@\\{([a-z0-9]{6,12})\\}";
+function newIdIn(used){ let id; do{ id = "n" + Math.random().toString(36).slice(2,9).padEnd(7,"0"); }while(used.has(id)); return id; }
+function idMapNow(){ const m = new Map(); rows.forEach(r=>{ if(r.id) m.set(r.id, r); }); return m; }
+function normDigits(s){ return String(s).replace(/[۰-۹]/g, c=>String(c.charCodeAt(0)-1776)).replace(/[٠-٩]/g, c=>String(c.charCodeAt(0)-1632)); }
+function toStored(text, book){
+  const byN = new Map(); rows.forEach(r=>{ if(r.book===book && r.id) byN.set(r.n, r.id); });
+  return String(text).replace(/(^|[^A-Za-z0-9_@])@([0-9۰-۹٠-٩]{1,4})(?![0-9۰-۹٠-٩])/g, (m,p,d)=>{ const id = byN.get(parseInt(normDigits(d),10)); return id ? p + "@{" + id + "}" : m; });
+}
+function toEditable(text, book){
+  const mp = idMapNow();
+  return String(text).replace(new RegExp(TOKEN_SRC,"g"), (m,id)=>{ const t = mp.get(id); return t && t.book===book ? "@" + t.n : m; });
+}
+function plainText(text, mp){
+  mp = mp || idMapNow();
+  return String(text).replace(new RegExp(TOKEN_SRC,"g"), (m,id)=>{ const t = mp.get(id); return t ? "نکته " + t.n : "نکته‌ی حذف‌شده"; });
+}
+function richText(r){
+  const mp = idMapNow(), t = String(r.text), re = new RegExp(TOKEN_SRC,"g");
+  let out = "", last = 0, m;
+  while((m = re.exec(t))){
+    out += hl(t.slice(last, m.index));
+    const tg = mp.get(m[1]);
+    out += tg ? `<a href="#" class="ref" data-ref="${m[1]}" title="${esc((tg.title || plainText(tg.text, mp)).slice(0,80))}">↗ نکته ${tg.n}${tg.book!==r.book ? " ("+esc(tg.book)+")" : ""}</a>` : `<span class="ref bad">↗ نکته‌ی حذف‌شده</span>`;
+    last = m.index + m[0].length;
+  }
+  return out + hl(t.slice(last));
+}
+function assignIds(notes, taken){
+  const used = new Set(taken), map = {};
+  notes.forEach(o=>{ let id = o.id; if(!id || used.has(id)){ const nid = newIdIn(used); if(id) map[id] = nid; id = nid; } used.add(id); o.__id = id; });
+  const re = new RegExp(TOKEN_SRC,"g");
+  return notes.map(o=>({id:o.__id, text:String(o.text||"").replace(re, (m,i)=> map[i] ? "@{" + map[i] + "}" : m)}));
+}
+async function assignMissingIds(){
+  try{
+    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:H"}, {cache:{refresh:true}});
+    const vals = (res.payload && res.payload.values) || [];
+    const used = new Set(vals.map(v=>String(v[7]||"").trim()).filter(Boolean));
+    let changed = false;
+    const col = vals.map(v=>{ let id = String(v[7]||"").trim(); if(!id && (v[0] || v[2])){ id = newIdIn(used); used.add(id); changed = true; } return [id]; });
+    if(changed) await mcp.callTool(SRV, "update_values", {spreadsheetId:SID, range:`Sheet1!H1:H${vals.length+1}`, values:[["شناسه"]].concat(col)});
+    vals.forEach((v,i)=>{ v[7] = col[i][0]; });
+    rows = vals.filter(v=>v[0] && v[2]).map(mapRow); cacheSave();
+  }catch(e){}
+}
+// پرش به نکته‌ی مورد اشاره
+let backId = null, backT = null;
+function showBack(id){
+  const o = rows.find(r=>r.id===id); if(!o) return;
+  backId = id; $("backBtn").textContent = "↩ بازگشت به نکته " + o.n; $("backBar").classList.remove("hide");
+  clearTimeout(backT); backT = setTimeout(() => { $("backBar").classList.add("hide"); backId = null; }, 12000);
+}
+function gotoNote(id, originId){
+  const t = rows.find(r=>r.id===id);
+  if(!t){ $("spMsg").textContent = "نکته‌ی مورد اشاره پیدا نشد (ممکن است حذف شده باشد)."; return; }
+  if($("revSel").value !== t.book) $("revSel").value = t.book;
+  if(!vis(t.book).includes(t)){ $("srch").value = ""; $("srchAll").checked = false; $("impOnly").checked = false; }
+  selKey = t.book + "|" + t.n; editKey = null; addKey = null; delKey = null; moveKey = null; resetEditImg();
+  renderList();
+  setTimeout(() => {
+    const el = [...document.querySelectorAll("#list .note")].find(e => e.dataset.b === t.book && e.dataset.n === String(t.n));
+    if(el){ try{ el.scrollIntoView({block:"center", behavior:"smooth"}); }catch(x){} el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 2200); }
+  }, 60);
+  if(originId) showBack(originId);
+}
+$("backBtn").onclick = () => { const id = backId; $("backBar").classList.add("hide"); backId = null; clearTimeout(backT); if(id) gotoNote(id); };
+// منوی پیشنهاد هنگام تایپ @
+const mBox = document.createElement("div"); mBox.id = "mentionBox"; mBox.className = "hide"; document.body.appendChild(mBox);
+let mCtx = null;
+function hideMention(){ mBox.classList.add("hide"); mCtx = null; }
+function mentionCheck(ta){
+  let book = "", selfN = -1;
+  if(ta.id === "txt") book = curBook();
+  else { const k = ta.id === "editTxt" ? editKey : addKey; if(k){ book = k.slice(0, k.lastIndexOf("|")); if(ta.id === "editTxt") selfN = parseInt(k.slice(k.lastIndexOf("|")+1), 10); } }
+  const pos = ta.selectionStart, m = /(^|[^A-Za-z0-9_@])@([^\s@]{0,20})$/.exec(ta.value.slice(0, pos));
+  if(!m || !book){ hideMention(); return; }
+  const q = normDigits(m[2]), start = pos - m[2].length - 1, mp = idMapNow();
+  let items = rows.filter(r=>r.book===book && r.n!==selfN).sort((x,y)=>x.n-y.n);
+  if(q === "") items = items.slice(-8).reverse();
+  else if(/^\d+$/.test(q)) items = items.filter(r=>String(r.n).startsWith(q)).slice(0,8);
+  else { const nq = nrm(q); items = items.filter(r=>nrm(plainText(r.text, mp) + " " + (r.title||"")).includes(nq)).slice(0,8); }
+  if(!items.length){ hideMention(); return; }
+  mCtx = {ta, start, pos};
+  mBox.innerHTML = items.map(r=>`<button type="button" class="mi" data-n="${r.n}"><b>${r.n}</b> — ${esc((r.title || plainText(r.text, mp)).replace(/\s+/g," ").slice(0,48))}</button>`).join("");
+  mBox.classList.remove("hide");
+  const rc = ta.getBoundingClientRect(), h = mBox.offsetHeight, below = rc.bottom + 6;
+  mBox.style.left = Math.max(8, rc.left) + "px"; mBox.style.width = Math.min(rc.width, 380) + "px";
+  mBox.style.top = ((below + h > window.innerHeight - 10 && rc.top - h - 6 > 10) ? rc.top - h - 6 : below) + "px";
+}
+mBox.addEventListener("pointerdown", e => e.preventDefault());
+mBox.addEventListener("click", e => {
+  const b = e.target.closest(".mi"); if(!b || !mCtx) return;
+  const {ta, start, pos} = mCtx, ins = "@" + b.dataset.n + " ";
+  ta.value = ta.value.slice(0, start) + ins + ta.value.slice(pos);
+  const np = start + ins.length; ta.focus(); try{ ta.setSelectionRange(np, np); }catch(x){}
+  hideMention();
+});
+const MSEL = "#txt,#editTxt,#addTxt";
+document.addEventListener("input", e => { const t = e.target; if(t && t.matches && t.matches(MSEL)) mentionCheck(t); });
+document.addEventListener("keyup", e => { const t = e.target; if(t && t.matches && t.matches(MSEL) && ["ArrowLeft","ArrowRight","Backspace"].includes(e.key)) mentionCheck(t); if(e.key === "Escape") hideMention(); });
+document.addEventListener("click", e => { const t = e.target; if(t && t.matches && t.matches(MSEL)) mentionCheck(t); });
+document.addEventListener("focusout", e => { const t = e.target; if(t && t.matches && t.matches(MSEL)) setTimeout(hideMention, 200); });
+
 function scrollBottom(){
   setTimeout(() => {
     try{ $("toTop").scrollIntoView({block:"end"}); }catch(e){}
@@ -388,30 +499,52 @@ function scrollBottom(){
   }, 80);
 }
 async function addAfter(book, n){
-  const t = ($("addTxt").value || "").trim(), ttl = ($("addTtl").value || "").trim(), imp = $("addImp").checked;
+  const t = toStored(($("addTxt").value || "").trim(), book), ttl = ($("addTtl").value || "").trim(), imp = $("addImp").checked;
   if(!t){ $("spMsg").textContent = "متن نکته خالی است."; return; }
   if(!mcp){ $("spMsg").textContent = "اتصال به شیت فعال نیست."; return; }
   $("spMsg").textContent = "در حال افزودن و شماره‌گذاری مجدد…";
   try{
-    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:G"}, {cache:{refresh:true}});
-    const vals = ((res.payload && res.payload.values) || []).map(v=>[String(v[0]||"").trim(), parseInt(v[1],10)||0, v[2]||"", v[3]||"", v[4]||"", v[5]||"", v[6]||""]);
+    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:H"}, {cache:{refresh:true}});
+    const vals = ((res.payload && res.payload.values) || []).map(v=>[String(v[0]||"").trim(), parseInt(v[1],10)||0, v[2]||"", v[3]||"", v[4]||"", v[5]||"", v[6]||"", String(v[7]||"").trim()]);
     const idx = vals.findIndex(v=>v[0]===book && v[1]===n);
     if(idx<0){ $("spMsg").textContent = "نکته‌ی مرجع در شیت پیدا نشد؛ لیست دوباره خوانده شد."; addKey=null; selKey=null; await load(); return; }
-    vals.splice(idx+1, 0, [book, n+0.5, t, new Date().toLocaleDateString("fa-IR"), "", imp ? "1" : "", ttl]);
+    vals.splice(idx+1, 0, [book, n+0.5, t, new Date().toLocaleDateString("fa-IR"), "", imp ? "1" : "", ttl, newIdIn(new Set(vals.map(x=>x[7]).filter(Boolean)))]);
     const same = vals.map((v,i)=>({v,i})).filter(o=>o.v[0]===book).sort((x,y)=>x.v[1]-y.v[1] || x.i-y.i);
     same.forEach((o,q)=>{ o.v[1] = q+1; });
-    await mcp.callTool(SRV, "update_values", {spreadsheetId:SID, range:`Sheet1!A2:G${vals.length+1}`, values:vals});
+    await mcp.callTool(SRV, "update_values", {spreadsheetId:SID, range:`Sheet1!A2:H${vals.length+1}`, values:vals});
     rows = vals.filter(v=>v[0] && v[2]).map(mapRow);
     cacheSave(); addKey=null; selKey=null;
     $("spMsg").textContent = `✓ نکته‌ی جدید به‌عنوان شماره‌ی ${n+1} اضافه شد و شماره‌ی نکات بعدی مرتب شد.`;
     fillSelects($("bookSel").value, book);
   }catch(e){ $("spMsg").textContent = errText(e) + " (وضعیت شیت را چک کن و «به‌روزرسانی» را بزن.)"; }
 }
+async function moveNote(book, n, t){
+  const cnt = rows.filter(x=>x.book===book).length;
+  if(!Number.isInteger(t) || t < 1 || t > cnt){ $("spMsg").textContent = `شماره باید عددی بین ۱ و ${cnt} باشد.`; return; }
+  if(t === n){ moveKey = null; renderList(); return; }
+  if(!mcp){ $("spMsg").textContent = "اتصال به شیت فعال نیست."; return; }
+  $("spMsg").textContent = "در حال انتقال و مرتب‌سازی شماره‌ها…";
+  try{
+    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:H"}, {cache:{refresh:true}});
+    const vals = ((res.payload && res.payload.values) || []).map(v=>[String(v[0]||"").trim(), parseInt(v[1],10)||0, String(v[2]||""), v[3]||"", v[4]?String(v[4]).trim():"", String(v[5]||"").trim(), String(v[6]||"").trim(), String(v[7]||"").trim()]);
+    const same = vals.map((v,i)=>({v,i})).filter(o=>o.v[0]===book).sort((x,y)=>x.v[1]-y.v[1] || x.i-y.i);
+    const pos = same.findIndex(o=>o.v[1]===n);
+    if(pos < 0 || t > same.length){ $("spMsg").textContent = "وضعیت شیت با اپ فرق داشت؛ لیست دوباره خوانده شد."; moveKey = null; selKey = null; await load(); return; }
+    const m = same.splice(pos, 1)[0]; same.splice(t-1, 0, m);
+    same.forEach((o,q)=>{ o.v[1] = q+1; });
+    await mcp.callTool(SRV, "update_values", {spreadsheetId:SID, range:`Sheet1!A2:H${vals.length+1}`, values:vals});
+    rows = vals.filter(v=>v[0] && v[2]).map(mapRow); cacheSave();
+    moveKey = null; selKey = book + "|" + t;
+    $("spMsg").textContent = `✓ نکته‌ی ${n} به شماره‌ی ${t} منتقل شد و شماره‌ی بقیه‌ی نکات مرتب شد.`;
+    fillSelects($("bookSel").value, book);
+    setTimeout(() => { const el = [...document.querySelectorAll("#list .note")].find(e => e.dataset.b === book && e.dataset.n === String(t)); if(el){ try{ el.scrollIntoView({block:"center", behavior:"smooth"}); }catch(x){} } }, 120);
+  }catch(e){ $("spMsg").textContent = errText(e) + " (وضعیت شیت را چک کن و «به‌روزرسانی» را بزن.)"; }
+}
 async function toggleImp(book, n){
   if(!mcp){ $("spMsg").textContent="اتصال به شیت فعال نیست."; return; }
   $("spMsg").textContent = "در حال به‌روزرسانی…";
   try{
-    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:G"}, {cache:{refresh:true}});
+    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:H"}, {cache:{refresh:true}});
     const vals = (res.payload && res.payload.values) || [];
     const idx = vals.findIndex(v=>String(v[0]||"").trim()===book && (parseInt(v[1],10)||0)===n);
     if(idx<0){ $("spMsg").textContent="این نکته در شیت پیدا نشد؛ لیست دوباره خوانده شد."; selKey=null; await load(); return; }
@@ -424,13 +557,13 @@ async function toggleImp(book, n){
 }
 
 async function saveEdit(book, n){
-  const t = ($("editTxt").value || "").trim();
+  const t = toStored(($("editTxt").value || "").trim(), book);
   if(!t){ $("spMsg").textContent = "متن نکته نمی‌تواند خالی باشد."; return; }
   if(!mcp){ $("spMsg").textContent = "اتصال به شیت فعال نیست."; return; }
   if(typeof stopSpeak==="function") stopSpeak();
   $("spMsg").textContent = "در حال ذخیره تغییر…";
   try{
-    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:G"}, {cache:{refresh:true}});
+    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:H"}, {cache:{refresh:true}});
     const vals = (res.payload && res.payload.values) || [];
     const idx = vals.findIndex(v=>String(v[0]||"").trim()===book && (parseInt(v[1],10)||0)===n);
     if(idx<0){ $("spMsg").textContent="این نکته در شیت پیدا نشد؛ لیست دوباره خوانده شد."; selKey=null; editKey=null; await load(); return; }
@@ -459,8 +592,8 @@ async function delNote(book, n){
   if(typeof stopSpeak==="function") stopSpeak();
   $("spMsg").textContent = "در حال حذف و شماره‌گذاری مجدد…";
   try{
-    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:G"}, {cache:{refresh:true}});
-    const vals = ((res.payload && res.payload.values) || []).map(v=>[String(v[0]||"").trim(), parseInt(v[1],10)||0, String(v[2]||""), v[3]||"", v[4]?String(v[4]).trim():"", String(v[5]||"").trim(), String(v[6]||"").trim()]);
+    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:H"}, {cache:{refresh:true}});
+    const vals = ((res.payload && res.payload.values) || []).map(v=>[String(v[0]||"").trim(), parseInt(v[1],10)||0, String(v[2]||""), v[3]||"", v[4]?String(v[4]).trim():"", String(v[5]||"").trim(), String(v[6]||"").trim(), String(v[7]||"").trim()]);
     const idx = vals.findIndex(v=>v[0]===book && v[1]===n);
     const oldImgs = idx>=0 ? ids(vals[idx][4]) : [];
     if(idx<0){ $("spMsg").textContent="این نکته در شیت پیدا نشد؛ لیست دوباره خوانده شد."; selKey=null; await load(); return; }
@@ -470,10 +603,10 @@ async function delNote(book, n){
     same.forEach((o,k)=>{ o.v[1]=k+1; });
     const total = vals.length; // ردیف‌های باقی‌مانده
     if(total>0){
-      await mcp.callTool(SRV, "update_values", {spreadsheetId:SID, range:`Sheet1!A2:G${total+1}`, values:vals});
+      await mcp.callTool(SRV, "update_values", {spreadsheetId:SID, range:`Sheet1!A2:H${total+1}`, values:vals});
     }
-    await mcp.callTool(SRV, "batch_clear_values", {spreadsheetId:SID, ranges:[`Sheet1!A${total+2}:G${total+2}`]});
-    rows = vals.filter(v=>v[0]&&v[2]).map(v=>({book:v[0], n:v[1], text:v[2], date:v[3], img:v[4], imp:v[5]==="1", title:v[6]}));
+    await mcp.callTool(SRV, "batch_clear_values", {spreadsheetId:SID, ranges:[`Sheet1!A${total+2}:H${total+2}`]});
+    rows = vals.filter(v=>v[0]&&v[2]).map(mapRow);
     if(oldImgs.length){ try{ const A = await claude.use("assets"); if(A) for(const id of oldImgs){ try{ await A.delete(id); }catch(e){} } }catch(e){} }
     cacheSave(); selKey=null; editKey=null;
     $("spMsg").textContent = "✓ نکته حذف شد و شماره‌ها در اپ و شیت به‌روز شدند.";
@@ -487,9 +620,10 @@ async function load(){
   if(!mcp){ setStatus("اتصال به شیت در این نمایش ممکن نیست؛ فقط نسخه ذخیره‌شده نشان داده می‌شود.", true); return; }
   setStatus("در حال خواندن از گوگل شیت…");
   try{
-    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:G"}, {cache:{refresh:true}});
+    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:H"}, {cache:{refresh:true}});
     const vals = (res.payload && res.payload.values) || [];
     rows = vals.filter(v=>v[0] && v[2]).map(mapRow);
+    if(rows.some(r=>!r.id)) await assignMissingIds();
     cacheSave();
     setStatus("✓ متصل به گوگل شیت — " + rows.length + " نکته");
     fillSelects($("bookSel").value, $("revSel").value);
@@ -531,6 +665,7 @@ async function save(){
   if(!b){ $("saveMsg").textContent="نام کتاب را وارد کن."; return; }
   if(!t && !imgBlobs.length){ $("saveMsg").textContent="متن نکته یا تصویر لازم است."; return; }
   if(!t) t = "(تصویر)";
+  t = toStored(t, b);
   if(!mcp){ $("saveMsg").textContent="اتصال به شیت فعال نیست."; return; }
   $("save").disabled = true; $("saveMsg").textContent = "در حال ثبت…";
   try{
@@ -542,13 +677,14 @@ async function save(){
       for(let q=0;q<imgBlobs.length;q++){ $("saveMsg").textContent = `در حال آپلود تصویر ${q+1} از ${imgBlobs.length}…`; got.push((await A.upload(imgBlobs[q].blob)).id); }
       imgId = got.join(",");
     }
-    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:G"}, {cache:{refresh:true}});
+    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:H"}, {cache:{refresh:true}});
     const vals = (res.payload && res.payload.values) || [];
     const n = vals.filter(v=>String(v[0]||"").trim()===b).reduce((m,v)=>Math.max(m,parseInt(v[1],10)||0),0) + 1;
     const date = new Date().toLocaleDateString("fa-IR");
-    await mcp.callTool(SRV, "append_values", {spreadsheetId:SID, range:"Sheet1!A1", values:[[b, n, t, date, imgId, $("impChk").checked ? "1" : "", $("ttl").value.trim()]]});
+    const nid = newIdIn(new Set(vals.map(x=>String(x[7]||"").trim()).filter(Boolean)));
+    await mcp.callTool(SRV, "append_values", {spreadsheetId:SID, range:"Sheet1!A1", values:[[b, n, t, date, imgId, $("impChk").checked ? "1" : "", $("ttl").value.trim(), nid]]});
     rows = vals.filter(v=>v[0] && v[2]).map(mapRow);
-    rows.push({book:b, n, text:t, date, img:imgId, imp:$("impChk").checked, title:$("ttl").value.trim()}); cacheSave();
+    rows.push({book:b, n, text:t, date, img:imgId, imp:$("impChk").checked, title:$("ttl").value.trim(), id:nid}); cacheSave();
     $("ttl").value = ""; $("impChk").checked = false; $("txt").value = ""; clearImg(); $("saveMsg").textContent = `✓ نکته شماره ${n} برای «${b}» ثبت شد.`;
     fillSelects(b, b); $("bookSel").value = b; onBookChange();
   }catch(e){
@@ -622,7 +758,7 @@ function speak(){
   else $("spMsg").textContent = "در حال خواندن…";
   const id = ++spId; spUI(true); TTS.cancel();
   items.forEach((r, i) => {
-    const u = new SpeechSynthesisUtterance("نکته شماره " + r.n + ". " + (r.title ? r.title + ". " : "") + r.text);
+    const u = new SpeechSynthesisUtterance("نکته شماره " + r.n + ". " + (r.title ? r.title + ". " : "") + plainText(r.text));
     u.lang = "fa-IR"; if(fa) u.voice = fa; u.rate = 0.95;
     u.onend = () => { if(id===spId && i===items.length-1){ spUI(false); $("spMsg").textContent="خواندن تمام شد."; } };
     u.onerror = () => { if(id===spId && i===items.length-1) spUI(false); };
@@ -664,7 +800,7 @@ async function exportPdf(cfg){
     for(const r of items){
       const hasImg = ids(r.img).length > 0, side = T <= 260, tw = W-2*M-ind-((hasImg && side)?T+40:0);
       setF(true,tp); const tl = r.title ? wrap(r.title, tw) : [];
-      setF(false,bp); const lines = wrap(r.text, tw);
+      setF(false,bp); const lines = wrap(plainText(r.text), tw);
       const ims = [];
       for(const id of (side ? ids(r.img).slice(0,3) : ids(r.img))){ const im = await imgUrl(id).then(u => new Promise(res => { const i=new Image(); i.onload=()=>res(i); i.onerror=()=>res(null); i.src=u; })).catch(()=>null); if(im){ const k = side ? Math.min(T/im.width, T/im.height, 1) : Math.min(T/im.width, T/im.height, (W-2*M-ind)/im.width); ims.push({im, w:im.width*k, h:im.height*k}); } }
       const fl = tl.length ? tlh : lh;
@@ -693,7 +829,7 @@ async function exportPdf(cfg){
       for(let q=0;q<all.length;q++){
         const r = all[q]; $("spMsg").textContent = `در حال آماده‌سازی داده‌ی بازیابی (${q+1} از ${all.length})…`;
         const imgs = []; for(const id of ids(r.img)){ const u = await imgToData(id); if(u) imgs.push(u); }
-        notes.push({n:r.n, title:r.title||"", text:r.text, date:r.date||"", imp:!!r.imp, imgs});
+        notes.push({id:r.id||"", n:r.n, title:r.title||"", text:r.text, date:r.date||"", imp:!!r.imp, imgs});
       }
       payload = JSON.stringify({app:"book-notes", v:1, book:b, notes});
     }
@@ -767,7 +903,7 @@ async function makeBackup(){
         done++; bmsg(`در حال آماده‌سازی نکته‌ها (${done} از ${total})…`);
         const imgs = [];
         if(withImgs) for(const id of ids(r.img)){ const u = await imgRaw(id); if(u) imgs.push(u); }
-        notes.push({n:r.n, title:r.title||"", text:r.text, date:r.date||"", imp:!!r.imp, imgs});
+        notes.push({id:r.id||"", n:r.n, title:r.title||"", text:r.text, date:r.date||"", imp:!!r.imp, imgs});
       }
       data.books.push({name, notes});
     }
@@ -819,29 +955,29 @@ async function runRestore(d, mode){
     if(!targets.length){ bmsg("همه‌ی کتاب‌های این بک‌آپ از قبل در اپ هستند و چیزی اضافه نشد."); $("rsGo").disabled = false; return; }
     const total = targets.reduce((a,b)=>a+b.notes.reduce((x,n)=>x+(n.imgs?n.imgs.length:0),0),0); let done = 0, A = null;
     if(total){ A = await claude.use("assets"); if(!A){ bmsg("ذخیره تصویر در این نمایش ممکن نیست؛ لینک اپ را در Chrome باز کن.", true); $("rsGo").disabled = false; return; } }
-    const out = [];
-    for(const b of targets){
-      const notes = b.notes.slice().sort((x,y)=>(x.n||0)-(y.n||0));
-      for(let k=0;k<notes.length;k++){
-        const o = notes[k], idl = [];
-        for(const u of (o.imgs||[])){ done++; bmsg(`در حال بازیابی تصاویر (${done} از ${total})…`); idl.push((await A.upload(dataUrlToBlob(u))).id); }
-        out.push([b.name, k+1, String(o.text||""), String(o.date||""), idl.join(","), o.imp ? "1" : "", String(o.title||"")]);
-      }
+    const out = [], flat = [], tn = new Set(targets.map(b=>b.name));
+    for(const b of targets){ b.notes.slice().sort((x,y)=>(x.n||0)-(y.n||0)).forEach((o,k)=>flat.push({b, o, k})); }
+    const taken = new Set(rows.filter(r=>mode !== "replace" || !tn.has(r.book)).map(r=>r.id).filter(Boolean));
+    const prepared = assignIds(flat.map(x=>x.o), taken);
+    for(let i=0;i<flat.length;i++){
+      const {b, o, k} = flat[i], idl = [];
+      for(const u of (o.imgs||[])){ done++; bmsg(`در حال بازیابی تصاویر (${done} از ${total})…`); idl.push((await A.upload(dataUrlToBlob(u))).id); }
+      out.push([b.name, k+1, prepared[i].text, String(o.date||""), idl.join(","), o.imp ? "1" : "", String(o.title||""), prepared[i].id]);
     }
     bmsg("در حال ثبت در شیت…");
     let finalRows;
     if(mode === "merge" || !targets.some(b=>have.includes(b.name))){
       await mcp.callTool(SRV, "append_values", {spreadsheetId:SID, range:"Sheet1!A1", values:out});
-      finalRows = rows.map(r=>[r.book, r.n, r.text, r.date, r.img||"", r.imp?"1":"", r.title||""]).concat(out);
+      finalRows = rows.map(r=>[r.book, r.n, r.text, r.date, r.img||"", r.imp?"1":"", r.title||"", r.id||""]).concat(out);
     }else{
-      const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:G"}, {cache:{refresh:true}});
-      const vals = ((res.payload && res.payload.values) || []).map(v=>[String(v[0]||"").trim(), parseInt(v[1],10)||0, String(v[2]||""), v[3]||"", v[4]?String(v[4]).trim():"", String(v[5]||"").trim(), String(v[6]||"").trim()]);
+      const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:H"}, {cache:{refresh:true}});
+      const vals = ((res.payload && res.payload.values) || []).map(v=>[String(v[0]||"").trim(), parseInt(v[1],10)||0, String(v[2]||""), v[3]||"", v[4]?String(v[4]).trim():"", String(v[5]||"").trim(), String(v[6]||"").trim(), String(v[7]||"").trim()]);
       const rep = new Set(targets.map(b=>b.name));
       const oldImgs = vals.filter(v=>rep.has(v[0])).flatMap(v=>ids(v[4]));
       const keep = vals.filter(v=>!rep.has(v[0]) && (v[0]||v[2]));
       finalRows = keep.concat(out);
-      await mcp.callTool(SRV, "update_values", {spreadsheetId:SID, range:`Sheet1!A2:G${finalRows.length+1}`, values:finalRows});
-      if(vals.length > finalRows.length) await mcp.callTool(SRV, "batch_clear_values", {spreadsheetId:SID, ranges:[`Sheet1!A${finalRows.length+2}:G${vals.length+1}`]});
+      await mcp.callTool(SRV, "update_values", {spreadsheetId:SID, range:`Sheet1!A2:H${finalRows.length+1}`, values:finalRows});
+      if(vals.length > finalRows.length) await mcp.callTool(SRV, "batch_clear_values", {spreadsheetId:SID, ranges:[`Sheet1!A${finalRows.length+2}:H${vals.length+1}`]});
       if(oldImgs.length){ try{ const A2 = await claude.use("assets"); if(A2) for(const id of oldImgs){ try{ await A2.delete(id); }catch(e){} } }catch(e){} }
     }
     rows = finalRows.filter(v=>v[0] && v[2]).map(mapRow);
@@ -909,12 +1045,12 @@ async function flushOrder(){
 async function persistOrder(names){
   if(!rawMcp) return;
   try{
-    const res = await rawMcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:G"}, {cache:{refresh:true}});
-    const vals = ((res.payload && res.payload.values) || []).map(v=>[String(v[0]||"").trim(), parseInt(v[1],10)||0, String(v[2]||""), v[3]||"", v[4]?String(v[4]).trim():"", String(v[5]||"").trim(), String(v[6]||"").trim()]);
+    const res = await rawMcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:H"}, {cache:{refresh:true}});
+    const vals = ((res.payload && res.payload.values) || []).map(v=>[String(v[0]||"").trim(), parseInt(v[1],10)||0, String(v[2]||""), v[3]||"", v[4]?String(v[4]).trim():"", String(v[5]||"").trim(), String(v[6]||"").trim(), String(v[7]||"").trim()]);
     if(!vals.length) return;
     const ix = new Map(names.map((n,i)=>[n,i]));
     const out = vals.map((v,i)=>({v,i})).sort((a,b)=> ((ix.has(a.v[0])?ix.get(a.v[0]):9999) - (ix.has(b.v[0])?ix.get(b.v[0]):9999)) || (a.i-b.i)).map(o=>o.v);
-    await rawMcp.callTool(SRV, "update_values", {spreadsheetId:SID, range:`Sheet1!A2:G${out.length+1}`, values:out});
+    await rawMcp.callTool(SRV, "update_values", {spreadsheetId:SID, range:`Sheet1!A2:H${out.length+1}`, values:out});
     $("bkMsg").textContent = "✓ ترتیب کتاب‌ها ذخیره شد.";
   }catch(e){
     $("bkMsg").textContent = errText(e) + " (ترتیب در شیت ذخیره نشد؛ لیست دوباره خوانده می‌شود.)";
@@ -972,7 +1108,7 @@ async function renameBook(old, nn){
   if(!mcp){ $("bkMsg").textContent = "اتصال به شیت فعال نیست."; return; }
   $("bkMsg").textContent = "در حال تغییر نام…";
   try{
-    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:G"}, {cache:{refresh:true}});
+    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:H"}, {cache:{refresh:true}});
     const vals = (res.payload && res.payload.values) || [];
     if(vals.length){
       await mcp.callTool(SRV, "update_values", {spreadsheetId:SID, range:`Sheet1!A2:A${vals.length+1}`, values:vals.map(v=>[String(v[0]||"").trim()===old ? nn : (v[0]||"")])});
@@ -987,12 +1123,12 @@ async function deleteBook(book){
   if(!mcp){ $("bkMsg").textContent = "اتصال به شیت فعال نیست."; return; }
   $("bkMsg").textContent = "در حال حذف…";
   try{
-    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:G"}, {cache:{refresh:true}});
-    const vals = ((res.payload && res.payload.values) || []).map(v=>[String(v[0]||"").trim(), parseInt(v[1],10)||0, v[2]||"", v[3]||"", v[4]||"", v[5]||"", v[6]||""]);
+    const res = await mcp.callTool(SRV, "get_values", {spreadsheetId:SID, range:"Sheet1!A2:H"}, {cache:{refresh:true}});
+    const vals = ((res.payload && res.payload.values) || []).map(v=>[String(v[0]||"").trim(), parseInt(v[1],10)||0, v[2]||"", v[3]||"", v[4]||"", v[5]||"", v[6]||"", String(v[7]||"").trim()]);
     const keep = vals.filter(v=>v[0]!==book && (v[0]||v[2]));
     const imgs = vals.filter(v=>v[0]===book).flatMap(v=>ids(v[4]));
-    if(keep.length) await mcp.callTool(SRV, "update_values", {spreadsheetId:SID, range:`Sheet1!A2:G${keep.length+1}`, values:keep});
-    await mcp.callTool(SRV, "batch_clear_values", {spreadsheetId:SID, ranges:[`Sheet1!A${keep.length+2}:G${vals.length+1}`]});
+    if(keep.length) await mcp.callTool(SRV, "update_values", {spreadsheetId:SID, range:`Sheet1!A2:H${keep.length+1}`, values:keep});
+    await mcp.callTool(SRV, "batch_clear_values", {spreadsheetId:SID, ranges:[`Sheet1!A${keep.length+2}:H${vals.length+1}`]});
     rows = rows.filter(r=>r.book!==book); cacheSave();
     if(imgs.length){ try{ const A = await claude.use("assets"); if(A) for(const id of imgs){ try{ await A.delete(id); }catch(e){} } }catch(e){} }
     bkSel=null; bkMode=null; fillSelects($("bookSel").value===book?"":$("bookSel").value, $("revSel").value===book?"":$("revSel").value);
@@ -1065,14 +1201,15 @@ async function doRestore(){
     const total = d.notes.reduce((a,x)=>a+(x.imgs?x.imgs.length:0),0); let A = null, done = 0;
     if(total){ A = await claude.use("assets"); if(!A){ $("rsMsg").textContent = "ذخیره تصویر در این نمایش ممکن نیست؛ لینک اپ را در Chrome باز کن."; $("rsOk").disabled = false; return; } }
     const out = [], notes = d.notes.slice().sort((x,y)=>(x.n||0)-(y.n||0));
+    const prepared = assignIds(notes, new Set(rows.map(r=>r.id).filter(Boolean)));
     for(let k=0;k<notes.length;k++){
       const o = notes[k], idl = [];
       for(const u of (o.imgs||[])){ done++; $("rsMsg").textContent = `در حال بازیابی تصاویر (${done} از ${total})…`; idl.push((await A.upload(dataUrlToBlob(u))).id); }
-      out.push([name, k+1, String(o.text||""), String(o.date||""), idl.join(","), o.imp ? "1" : "", String(o.title||"")]);
+      out.push([name, k+1, prepared[k].text, String(o.date||""), idl.join(","), o.imp ? "1" : "", String(o.title||""), prepared[k].id]);
     }
     $("rsMsg").textContent = "در حال ثبت در شیت…";
     await mcp.callTool(SRV, "append_values", {spreadsheetId:SID, range:"Sheet1!A1", values:out});
-    rows = rows.concat(out.map(v=>({book:v[0], n:v[1], text:v[2], date:v[3], img:v[4], imp:v[5]==="1", title:v[6]})));
+    rows = rows.concat(out.map(mapRow));
     cacheSave(); rsData = null; $("rsBox").classList.add("hide");
     fillSelects($("bookSel").value, $("revSel").value);
     $("rsMsg").textContent = `✓ کتاب «${name}» با ${out.length} نکته برگشت.`;
